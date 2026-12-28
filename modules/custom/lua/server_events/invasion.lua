@@ -27,7 +27,7 @@ local warnedVar = '[Invasion]Warned' -- Server variables: start time of the last
 local doneVar   = '[Invasion]Done'
 local winsVar   = '[Invasion]Wins'
 
--- Soldiers are { group, zone the group belongs to, name }.
+-- Soldiers are { template in a zone's mobs.yaml, that zone, name shown }.
 local sites =
 {
     {
@@ -37,12 +37,12 @@ local sites =
         army     = 'Orcs',
         soldiers =
         {
-            { 6890, 129, 'Orcish Raider'    },
-            { 6891, 129, 'Orcish Pillager'  },
-            { 6892, 129, 'Orcish Hexer'     },
-            { 6894, 129, 'Orcish Destroyer' },
+            { 'Orcish_Brawler',     xi.zone.DAVOI, 'Orcish Raider'    },
+            { 'Orcish_Footsoldier', xi.zone.DAVOI, 'Orcish Pillager'  },
+            { 'Orcish_Cursemaker',  xi.zone.DAVOI, 'Orcish Hexer'     },
+            { 'Orcish_Trooper',     xi.zone.DAVOI, 'Orcish Destroyer' },
         },
-        boss     = { 6891, 129, 'Warlord Grakbok' },
+        boss     = { 'Orcish_Footsoldier', xi.zone.DAVOI, 'Warlord Grakbok' },
     },
     {
         zone     = xi.zone.SOUTH_GUSTABERG,
@@ -51,12 +51,12 @@ local sites =
         army     = 'Quadav',
         soldiers =
         {
-            { 4634, 93, 'Quadav Raider'   },
-            { 4633, 93, 'Quadav Breaker'  },
-            { 4642, 93, 'Quadav Bulwark'  },
-            { 4645, 93, 'Quadav Conjurer' },
+            { 'Bronze_Quadav', xi.zone.BEADEAUX,           'Quadav Raider'   },
+            { 'Brass_Quadav',  xi.zone.BEADEAUX,           'Quadav Breaker'  },
+            { 'Iron_Quadav',   xi.zone.BEADEAUX,           'Quadav Bulwark'  },
+            { 'Magnes_Quadav', xi.zone.RUHOTZ_SILVERMINES, 'Quadav Conjurer' },
         },
-        boss     = { 4654, 93, 'Warlord ZaDhu' },
+        boss     = { 'Steel_Quadav', xi.zone.BEADEAUX, 'Warlord ZaDhu' },
     },
     {
         zone     = xi.zone.EAST_SARUTABARUTA,
@@ -65,12 +65,12 @@ local sites =
         army     = 'Yagudo',
         soldiers =
         {
-            { 6914, 129, 'Yagudo Raider'    },
-            { 6911, 129, 'Yagudo Zealot'    },
-            { 6920, 129, 'Yagudo Pilgrim'   },
-            { 6916, 129, 'Yagudo Hexchanter' },
+            { 'Yagudo_Neophyte',  xi.zone.GHOYUS_REVERIE, 'Yagudo Raider'     },
+            { 'Yagudo_Gyrovague', xi.zone.GHOYUS_REVERIE, 'Yagudo Zealot'     },
+            { 'Yagudo_Votary',    xi.zone.GIDDEUS,        'Yagudo Pilgrim'    },
+            { 'Yagudo_Prior',     xi.zone.CASTLE_OZTROJA, 'Yagudo Hexchanter' },
         },
-        boss     = { 6914, 129, 'Warlord Zuu Kahn' },
+        boss     = { 'Yagudo_Neophyte', xi.zone.GHOYUS_REVERIE, 'Warlord Zuu Kahn' },
     },
 }
 
@@ -198,8 +198,8 @@ local function spawnSoldier(run, soldier, minLevel, maxLevel, health)
         y                    = pos.y,
         z                    = pos.z,
         rotation             = math.randomInt(0, 255),
-        groupId              = soldier[1],
-        groupZoneId          = soldier[2],
+        template             = soldier[1],
+        templateZone         = soldier[2],
         minLevel             = minLevel,
         maxLevel             = maxLevel,
         releaseIdOnDisappear = true,
