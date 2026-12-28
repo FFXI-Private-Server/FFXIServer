@@ -32,6 +32,11 @@ local shieldedEntities =
         'Nue',
     },
 
+    ['Behemoths_Dominion'] =
+    {
+        'Behemoth',
+    },
+
     ['Bibiki_Bay'] =
     {
         'Intulo',
@@ -80,6 +85,11 @@ local shieldedEntities =
         'Friar_Rush',
         'Tonberry_Decapitator',
         'Tonberry_Tracker',
+    },
+
+    ['Dragons_Aery'] =
+    {
+        'Fafnir',
     },
 
     ['East_Sarutabaruta'] =
@@ -296,6 +306,11 @@ local shieldedEntities =
     ['Valkurm_Dunes'] =
     {
         'Valkurm_Emperor',
+    },
+
+    ['Valley_of_Sorrows'] =
+    {
+        'Adamantoise',
     },
 
     ['VeLugannon_Palace'] =
