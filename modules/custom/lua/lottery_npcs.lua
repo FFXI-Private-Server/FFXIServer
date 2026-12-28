@@ -1,8 +1,8 @@
 -----------------------------------
 -- Lottery NPCs, one in each starting city:
---   Northern San d'Oria : Shomo Pochachilo
---   Bastok Mines        : Gelzerio
---   Windurst Waters     : Chomo Jinjahl
+--   Northern San d'Oria : Vavegallet
+--   Bastok Mines        : Valeri
+--   Windurst Waters     : Shatoto
 --
 -- One free draw per character per real day. The timer is shared, so a draw at
 -- one NPC counts for all three. It resets at midnight, server time.
@@ -470,20 +470,20 @@ local lotteryNpcs =
 {
     {
         zone = 'Northern_San_dOria',
-        npc  = 'Shomo_Pochachilo',
-        name = 'Shomo Pochachilo',
-        text = 'Step up, adventurrrer! The San d\'Oria lottery is free, one draw a day!',
+        npc  = 'Vavegallet',
+        name = 'Vavegallet',
+        text = 'Step up, adventurer! The San d\'Oria lottery is free, one draw a day!',
     },
     {
         zone = 'Bastok_Mines',
-        npc  = 'Gelzerio',
-        name = 'Gelzerio',
+        npc  = 'Valeri',
+        name = 'Valeri',
         text = 'Welcome to the Bastok lottery. One free draw a day. Let us see what you dig up.',
     },
     {
         zone = 'Windurst_Waters',
-        npc  = 'Chomo_Jinjahl',
-        name = 'Chomo Jinjahl',
+        npc  = 'Shatoto',
+        name = 'Shatoto',
         text = 'Feeling lucky? The Windurst lottery is free, one draw a day!',
     },
 }
@@ -542,3 +542,16 @@ for _, entry in ipairs(lotteryNpcs) do
         draw(player, entry)
     end)
 end
+
+-- These NPCs have one idle line each and no other use. The server alternates idle
+-- lines with scripts, so drop them, or every other click would skip the lottery.
+m:addOverride('InteractionGlobal.loadDefaultActionsForZone', function(zoneId, shouldReloadRequires)
+    super(zoneId, shouldReloadRequires)
+
+    local handlers = InteractionGlobal.lookup.data[zoneId]
+    for _, entry in ipairs(lotteryNpcs) do
+        if handlers and InteractionGlobal.zones[zoneId] == entry.zone then
+            handlers[entry.npc] = nil
+        end
+    end
+end)
