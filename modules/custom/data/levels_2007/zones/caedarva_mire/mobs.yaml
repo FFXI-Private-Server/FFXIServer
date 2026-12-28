@@ -1,0 +1,8 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17101069: # oilslick, was 67-69
+    level: [65, 67]
+  17101070: # oilslick, was 67-69
+    level: [65, 67]

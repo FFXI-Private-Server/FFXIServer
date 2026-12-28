@@ -1,0 +1,178 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  16920628: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920631: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920634: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920640: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920643: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920671: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920674: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920675: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920677: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920678: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920680: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920681: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920690: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920693: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920696: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920699: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920709: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920712: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920715: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920718: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920728: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920731: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920732: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920734: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920735: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920737: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920747: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920748: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920750: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920751: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920753: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920754: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920756: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920822: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920824: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920827: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920828: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920829: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920832: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920835: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920838: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920846: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920848: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920849: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920850: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920851: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920852: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920853: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920854: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920855: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920856: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920857: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920858: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920859: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920867: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920871: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920874: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920877: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920879: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920880: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920888: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920890: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920891: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920892: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920893: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920894: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920895: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920896: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920897: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920898: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920899: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920900: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920901: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920909: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920911: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920912: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920913: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920914: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920915: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920916: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920917: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920918: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920919: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920920: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920921: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920922: # aweuvhi, was 80-82
+    level: [78, 80]
+  16920930: # aweuvhi, was 80-82
+    level: [78, 80]

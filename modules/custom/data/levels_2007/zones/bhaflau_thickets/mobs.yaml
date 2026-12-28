@@ -1,0 +1,187 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+# Besieged armies (level 119 here) use the levels LandSandBoat had before June 2026.
+
+spawns:
+  16990508: # lamiaimmolator, was 119-119
+    level: [82, 84]
+  16990509: # lamiajaeger, was 119-119
+    level: [82, 84]
+  16990510: # lamiacommandress, was 119-119
+    level: [82, 84]
+  16990511: # lamiaselemental, was 119-119
+    level: [77, 79]
+  16990512: # lamiasavatar, was 119-119
+    level: [77, 79]
+  16990513: # lamiarover, was 119-119
+    level: [82, 84]
+  16990514: # merrowseafarer, was 119-119
+    level: [82, 84]
+  16990515: # merrowcantatrice, was 119-119
+    level: [82, 84]
+  16990516: # merrowshiranuhi, was 119-119
+    level: [82, 84]
+  16990517: # lamiaimmolator, was 119-119
+    level: [82, 84]
+  16990518: # lamiajaeger, was 119-119
+    level: [82, 84]
+  16990519: # lamiacommandress, was 119-119
+    level: [82, 84]
+  16990520: # lamiaselemental, was 119-119
+    level: [77, 79]
+  16990521: # lamiasavatar, was 119-119
+    level: [77, 79]
+  16990522: # lamiarover, was 119-119
+    level: [82, 84]
+  16990523: # merrowseafarer, was 119-119
+    level: [82, 84]
+  16990524: # merrowcantatrice, was 119-119
+    level: [82, 84]
+  16990525: # merrowshiranuhi, was 119-119
+    level: [82, 84]
+  16990526: # lamiaimmolator, was 119-119
+    level: [82, 84]
+  16990527: # lamiajaeger, was 119-119
+    level: [82, 84]
+  16990528: # lamiacommandress, was 119-119
+    level: [82, 84]
+  16990529: # lamiaselemental, was 119-119
+    level: [77, 79]
+  16990530: # lamiasavatar, was 119-119
+    level: [77, 79]
+  16990531: # lamiarover, was 119-119
+    level: [82, 84]
+  16990532: # merrowseafarer, was 119-119
+    level: [82, 84]
+  16990533: # merrowcantatrice, was 119-119
+    level: [82, 84]
+  16990534: # merrowshiranuhi, was 119-119
+    level: [82, 84]
+  16990535: # gespenst, was 119-119
+    level: [81, 84]
+  16990536: # gespenst, was 119-119
+    level: [81, 84]
+  16990537: # gespenst, was 119-119
+    level: [81, 84]
+  16990538: # gespenst, was 119-119
+    level: [81, 84]
+  16990539: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16990540: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16990541: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16990542: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16990543: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16990544: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16990545: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16990546: # draugarswyvern, was 119-119
+    level: [77, 77]
+  16990547: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16990548: # draugarswyvern, was 119-119
+    level: [77, 77]
+  16990549: # assaultbhoot, was 119-119
+    level: [82, 84]
+  16990550: # assaultbhoot, was 119-119
+    level: [82, 84]
+  16990551: # assaultbhoot, was 119-119
+    level: [82, 84]
+  16990552: # assaultbhoot, was 119-119
+    level: [82, 84]
+  16990553: # assaultbhoot, was 119-119
+    level: [82, 84]
+  16990554: # qutrubextortionist, was 119-119
+    level: [81, 83]
+  16990555: # qutrubextortionist, was 119-119
+    level: [81, 83]
+  16990556: # qutrubextortionist, was 119-119
+    level: [81, 83]
+  16990557: # qutrubextortionist, was 119-119
+    level: [81, 83]
+  16990558: # qutrubwastrel, was 119-119
+    level: [82, 84]
+  16990559: # qutrubwastrel, was 119-119
+    level: [82, 84]
+  16990560: # qutrubwastrel, was 119-119
+    level: [82, 84]
+  16990561: # qutrubwastrel, was 119-119
+    level: [82, 84]
+  16990562: # expunger, was 119-119
+    level: [82, 84]
+  16990563: # expunger, was 119-119
+    level: [82, 84]
+  16990564: # expunger, was 119-119
+    level: [82, 84]
+  16990565: # expunger, was 119-119
+    level: [82, 84]
+  16990566: # expunger, was 119-119
+    level: [82, 84]
+  16990567: # medusa, was 119-119
+    level: [85, 85]
+  16990568: # lamiano34, was 119-119
+    level: [85, 90]
+  16990569: # lamiano21, was 119-119
+    level: [85, 90]
+  16990570: # lamiano15, was 119-119
+    level: [85, 90]
+  16990571: # merrowno11, was 119-119
+    level: [85, 90]
+  16990572: # lamiano9, was 119-119
+    level: [85, 90]
+  16990573: # lamiaselemental, was 119-119
+    level: [80, 80]
+  16990574: # lamiaselemental, was 119-119
+    level: [80, 80]
+  16990575: # lamiaselemental, was 119-119
+    level: [80, 80]
+  16990576: # lamiasavatar, was 119-119
+    level: [80, 80]
+  16990577: # lamiasavatar, was 119-119
+    level: [80, 80]
+  16990578: # lamiasavatar, was 119-119
+    level: [80, 80]
+  16990579: # merrowno12, was 119-119
+    level: [85, 90]
+  16990580: # lamiano3, was 119-119
+    level: [85, 90]
+  16990581: # lamiano2, was 119-119
+    level: [85, 90]
+  16990582: # akhty, was 119-119
+    level: [80, 85]
+  16990583: # restlessapkallu, was 119-119
+    level: [80, 85]
+  16990584: # restlessapkallu, was 119-119
+    level: [80, 85]
+  16990585: # restlessapkallu, was 119-119
+    level: [80, 85]
+  16990586: # ikatere, was 119-119
+    level: [80, 85]
+  16990587: # festeringorobon, was 119-119
+    level: [80, 85]
+  16990588: # festeringorobon, was 119-119
+    level: [80, 85]
+  16990589: # festeringorobon, was 119-119
+    level: [80, 85]
+  16990590: # acrolith, was 119-119
+    level: [82, 84]
+  16990591: # acrolith, was 119-119
+    level: [82, 84]
+  16990592: # acrolith, was 119-119
+    level: [82, 84]
+  16990593: # acrolith, was 119-119
+    level: [82, 84]
+  16990594: # acrolith, was 119-119
+    level: [82, 84]
+  16990595: # acrolith, was 119-119
+    level: [82, 84]
+  16990596: # acrolith, was 119-119
+    level: [82, 84]
+  16990597: # acrolith, was 119-119
+    level: [82, 84]
+  16990598: # acrolith, was 119-119
+    level: [82, 84]

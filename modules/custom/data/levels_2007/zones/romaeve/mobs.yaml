@@ -1,0 +1,50 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17276933: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276935: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276938: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276942: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276943: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276944: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276946: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276948: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276949: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276952: # cannonball, was 66-70
+    level: [67, 68]
+  17276956: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276965: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276974: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276978: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276980: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276984: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276988: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276990: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276994: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276995: # ominousweapon, was 61-65
+    level: [61, 63]
+  17276997: # cannonball, was 66-70
+    level: [67, 68]
+  17277040: # cannonball, was 66-70
+    level: [67, 68]
+  17277041: # cannonball, was 66-70
+    level: [67, 68]

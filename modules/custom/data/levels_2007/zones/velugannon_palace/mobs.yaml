@@ -1,0 +1,92 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17502239: # airelemental, was 79-80
+    level: [73, 74]
+  17502240: # airelemental, was 79-80
+    level: [73, 74]
+  17502251: # airelemental, was 79-80
+    level: [73, 74]
+  17502252: # airelemental, was 79-80
+    level: [73, 74]
+  17502269: # airelemental, was 79-80
+    level: [73, 74]
+  17502270: # airelemental, was 79-80
+    level: [73, 74]
+  17502271: # airelemental, was 79-80
+    level: [73, 74]
+  17502272: # airelemental, was 79-80
+    level: [73, 74]
+  17502277: # airelemental, was 79-80
+    level: [73, 74]
+  17502278: # airelemental, was 79-80
+    level: [73, 74]
+  17502279: # airelemental, was 79-80
+    level: [73, 74]
+  17502280: # airelemental, was 79-80
+    level: [73, 74]
+  17502284: # earthelemental, was 79-80
+    level: [73, 74]
+  17502285: # earthelemental, was 79-80
+    level: [73, 74]
+  17502296: # earthelemental, was 79-80
+    level: [73, 74]
+  17502297: # earthelemental, was 79-80
+    level: [73, 74]
+  17502314: # earthelemental, was 79-80
+    level: [73, 74]
+  17502315: # earthelemental, was 79-80
+    level: [73, 74]
+  17502316: # earthelemental, was 79-80
+    level: [73, 74]
+  17502317: # earthelemental, was 79-80
+    level: [73, 74]
+  17502320: # earthelemental, was 79-80
+    level: [73, 74]
+  17502321: # earthelemental, was 79-80
+    level: [73, 74]
+  17502324: # earthelemental, was 79-80
+    level: [73, 74]
+  17502325: # earthelemental, was 79-80
+    level: [73, 74]
+  17502345: # thunderelemental, was 79-80
+    level: [73, 74]
+  17502346: # thunderelemental, was 79-80
+    level: [73, 74]
+  17502357: # thunderelemental, was 79-80
+    level: [73, 74]
+  17502358: # thunderelemental, was 79-80
+    level: [73, 74]
+  17502413: # waterelemental, was 79-80
+    level: [73, 74]
+  17502414: # waterelemental, was 79-80
+    level: [73, 74]
+  17502425: # waterelemental, was 79-80
+    level: [73, 74]
+  17502426: # waterelemental, was 79-80
+    level: [73, 74]
+  17502443: # waterelemental, was 79-80
+    level: [73, 74]
+  17502444: # waterelemental, was 79-80
+    level: [73, 74]
+  17502477: # iceelemental, was 79-80
+    level: [73, 74]
+  17502478: # iceelemental, was 79-80
+    level: [73, 74]
+  17502489: # fireelemental, was 79-80
+    level: [73, 74]
+  17502490: # fireelemental, was 79-80
+    level: [73, 74]
+  17502507: # iceelemental, was 79-80
+    level: [73, 74]
+  17502508: # iceelemental, was 79-80
+    level: [73, 74]
+  17502509: # iceelemental, was 79-80
+    level: [73, 74]
+  17502510: # iceelemental, was 79-80
+    level: [73, 74]
+  17502522: # fireelemental, was 79-80
+    level: [73, 74]
+  17502523: # fireelemental, was 79-80
+    level: [73, 74]

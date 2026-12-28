@@ -1,0 +1,48 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  16814097: # vampirebat, was 45-47
+    level: [42, 44]
+  16814098: # vampirebat, was 45-47
+    level: [42, 44]
+  16814099: # mazelizard, was 45-47
+    level: [43, 45]
+  16814100: # mazelizard, was 45-47
+    level: [43, 45]
+  16814101: # mazelizard, was 45-47
+    level: [43, 45]
+  16814102: # mazelizard, was 45-47
+    level: [43, 45]
+  16814103: # mazelizard, was 45-47
+    level: [43, 45]
+  16814104: # mazelizard, was 45-47
+    level: [43, 45]
+  16814345: # diremite, was 45-47
+    level: [42, 45]
+  16814346: # vampirebat, was 45-47
+    level: [42, 44]
+  16814347: # vampirebat, was 45-47
+    level: [42, 44]
+  16814348: # diremite, was 46-47
+    level: [42, 45]
+  16814349: # diremite, was 47-48
+    level: [42, 45]
+  16814350: # diremite, was 47-48
+    level: [42, 45]
+  16814351: # vampirebat, was 48-50
+    level: [42, 44]
+  16814352: # vampirebat, was 48-50
+    level: [42, 44]
+  16814355: # vampirebat, was 48-50
+    level: [42, 44]
+  16814356: # vampirebat, was 48-50
+    level: [42, 44]
+  16814357: # vampirebat, was 48-50
+    level: [42, 44]
+  16814358: # vampirebat, was 48-50
+    level: [42, 44]
+  16814359: # snowball, was 47-50
+    level: [43, 46]
+  16814360: # snowball, was 47-50
+    level: [43, 46]

@@ -1,0 +1,28 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17432980: # tonberryslasher, was 69-71
+    level: [67, 69]
+  17432981: # tonberrybeleaguerer, was 69-72
+    level: [66, 69]
+  17432983: # tonberryslasher, was 69-71
+    level: [67, 69]
+  17432984: # tonberryslasher, was 69-71
+    level: [67, 69]
+  17432985: # tonberrybeleaguerer, was 69-72
+    level: [66, 69]
+  17432987: # tonberrybeleaguerer, was 69-72
+    level: [66, 69]
+  17432989: # tonberrydecapitator, was 72-74
+    level: [72, 72]
+  17432992: # tonberryslasher, was 69-71
+    level: [67, 69]
+  17432997: # tonberryslasher, was 69-71
+    level: [67, 69]
+  17432998: # tonberryslasher, was 69-71
+    level: [67, 69]
+  17432999: # tonberrybeleaguerer, was 69-72
+    level: [66, 69]
+  17433002: # tonberrydecapitator, was 72-74
+    level: [72, 72]

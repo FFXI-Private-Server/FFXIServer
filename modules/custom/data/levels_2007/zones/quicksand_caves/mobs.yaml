@@ -1,0 +1,6 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17629264: # sabotenderbailarin, was 59-61
+    level: [59, 59]

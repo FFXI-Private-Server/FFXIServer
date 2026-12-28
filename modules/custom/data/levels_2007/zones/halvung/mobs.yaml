@@ -1,0 +1,116 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17031335: # wamoura, was 80-82
+    level: [77, 80]
+  17031337: # wamoura, was 80-82
+    level: [77, 80]
+  17031339: # wamoura, was 80-82
+    level: [77, 80]
+  17031342: # wamoura, was 80-82
+    level: [77, 80]
+  17031367: # trollcombatant, was 78-82
+    level: [78, 80]
+  17031404: # trollscrimer, was 78-82
+    level: [78, 80]
+  17031407: # trollcuirasser, was 78-82
+    level: [78, 80]
+  17031421: # trollcuirasser, was 78-82
+    level: [78, 80]
+  17031424: # trollcombatant, was 78-82
+    level: [78, 80]
+  17031427: # trollscrimer, was 78-82
+    level: [78, 80]
+  17031436: # trollcombatant, was 78-82
+    level: [78, 80]
+  17031437: # trollscrimer, was 78-82
+    level: [78, 80]
+  17031448: # trollcuirasser, was 78-82
+    level: [78, 80]
+  17031466: # friarslantern, was 77-79
+    level: [73, 76]
+  17031467: # friarslantern, was 77-79
+    level: [73, 76]
+  17031469: # trollcuirasser, was 78-82
+    level: [78, 80]
+  17031473: # trollscrimer, was 78-82
+    level: [78, 80]
+  17031484: # trollscrimer, was 78-82
+    level: [78, 80]
+  17031487: # trollcombatant, was 78-82
+    level: [78, 80]
+  17031488: # friarslantern, was 77-79
+    level: [73, 76]
+  17031489: # friarslantern, was 77-79
+    level: [73, 76]
+  17031492: # trollcuirasser, was 78-82
+    level: [78, 80]
+  17031496: # friarslantern, was 77-79
+    level: [73, 76]
+  17031497: # friarslantern, was 77-79
+    level: [73, 76]
+  17031498: # trollscrimer, was 78-82
+    level: [78, 80]
+  17031499: # friarslantern, was 77-79
+    level: [73, 76]
+  17031500: # trollcuirasser, was 78-82
+    level: [78, 80]
+  17031502: # trollcombatant, was 78-82
+    level: [78, 80]
+  17031505: # friarslantern, was 77-79
+    level: [73, 76]
+  17031506: # friarslantern, was 77-79
+    level: [73, 76]
+  17031508: # friarslantern, was 77-79
+    level: [73, 76]
+  17031517: # friarslantern, was 77-79
+    level: [73, 76]
+  17031519: # friarslantern, was 77-79
+    level: [73, 76]
+  17031520: # trollcuirasser, was 78-82
+    level: [78, 80]
+  17031521: # trollcombatant, was 78-82
+    level: [78, 80]
+  17031523: # friarslantern, was 77-79
+    level: [73, 76]
+  17031527: # friarslantern, was 77-79
+    level: [73, 76]
+  17031529: # trollscrimer, was 78-82
+    level: [78, 80]
+  17031531: # friarslantern, was 77-79
+    level: [73, 76]
+  17031534: # friarslantern, was 77-79
+    level: [73, 76]
+  17031535: # trollcuirasser, was 78-82
+    level: [78, 80]
+  17031538: # trollcombatant, was 78-82
+    level: [78, 80]
+  17031539: # friarslantern, was 77-79
+    level: [73, 76]
+  17031543: # friarslantern, was 77-79
+    level: [73, 76]
+  17031544: # trollscrimer, was 78-82
+    level: [78, 80]
+  17031547: # trollcuirasser, was 78-82
+    level: [78, 80]
+  17031549: # trollcombatant, was 78-82
+    level: [78, 80]
+  17031552: # trollscrimer, was 78-82
+    level: [78, 80]
+  17031554: # trollcuirasser, was 81-83
+    level: [78, 80]
+  17031555: # friarslantern, was 77-79
+    level: [73, 76]
+  17031557: # trollscrimer, was 81-83
+    level: [78, 80]
+  17031558: # trollscrimer, was 81-83
+    level: [78, 80]
+  17031559: # trollcuirasser, was 81-83
+    level: [78, 80]
+  17031560: # trollcuirasser, was 81-83
+    level: [78, 80]
+  17031561: # trollcombatant, was 81-83
+    level: [78, 80]
+  17031562: # trollcombatant, was 81-83
+    level: [78, 80]

@@ -1,0 +1,6 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17203448: # fradubio, was 59-60
+    level: [58, 58]

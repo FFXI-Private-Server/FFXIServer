@@ -1,0 +1,20 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17027205: # sweepingcluster, was 77-78
+    level: [73, 75]
+  17027206: # sweepingcluster, was 77-78
+    level: [73, 75]
+  17027339: # sweepingcluster, was 77-78
+    level: [73, 75]
+  17027405: # sweepingcluster, was 77-78
+    level: [73, 75]
+  17027406: # sweepingcluster, was 77-78
+    level: [73, 75]
+  17027408: # sweepingcluster, was 77-78
+    level: [73, 75]
+  17027409: # sweepingcluster, was 77-78
+    level: [73, 75]
+  17027410: # sweepingcluster, was 77-78
+    level: [73, 75]

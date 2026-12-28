@@ -1,0 +1,42 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17256615: # killerbee, was 11-12
+    level: [8, 10]
+  17256616: # killerbee, was 11-12
+    level: [8, 10]
+  17256617: # killerbee, was 11-12
+    level: [8, 10]
+  17256618: # killerbee, was 11-12
+    level: [8, 10]
+  17256619: # killerbee, was 11-12
+    level: [8, 10]
+  17256626: # killerbee, was 11-12
+    level: [8, 10]
+  17256627: # killerbee, was 11-12
+    level: [8, 10]
+  17256628: # killerbee, was 11-12
+    level: [8, 10]
+  17256629: # killerbee, was 11-12
+    level: [8, 10]
+  17256630: # killerbee, was 11-12
+    level: [8, 10]
+  17256684: # killerbee, was 11-12
+    level: [8, 10]
+  17256685: # killerbee, was 11-12
+    level: [8, 10]
+  17256828: # killerbee, was 11-12
+    level: [8, 10]
+  17256829: # killerbee, was 11-12
+    level: [8, 10]
+  17256846: # killerbee, was 11-12
+    level: [8, 10]
+  17256847: # killerbee, was 11-12
+    level: [8, 10]
+  17256848: # killerbee, was 11-12
+    level: [8, 10]
+  17256855: # killerbee, was 11-12
+    level: [8, 10]
+  17256866: # killerbee, was 11-12
+    level: [8, 10]

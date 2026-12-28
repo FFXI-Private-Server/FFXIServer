@@ -1,0 +1,26 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17199186: # fireelemental, was 38-40
+    level: [28, 30]
+  17199187: # fireelemental, was 38-40
+    level: [28, 30]
+  17199249: # earthelemental, was 38-40
+    level: [28, 30]
+  17199279: # fireelemental, was 38-40
+    level: [28, 30]
+  17199280: # fireelemental, was 38-40
+    level: [28, 30]
+  17199397: # fireelemental, was 38-40
+    level: [28, 30]
+  17199398: # fireelemental, was 38-40
+    level: [28, 30]
+  17199479: # fireelemental, was 38-40
+    level: [28, 30]
+  17199480: # fireelemental, was 38-40
+    level: [28, 30]
+  17199517: # earthelemental, was 38-40
+    level: [28, 30]
+  17199524: # earthelemental, was 38-40
+    level: [28, 30]

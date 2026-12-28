@@ -1,0 +1,26 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17195208: # galebats, was 9-10
+    level: [6, 8]
+  17195217: # galebats, was 9-10
+    level: [6, 8]
+  17195218: # galebats, was 9-10
+    level: [6, 8]
+  17195333: # galebats, was 9-10
+    level: [6, 8]
+  17195343: # galebats, was 9-10
+    level: [6, 8]
+  17195415: # galebats, was 9-10
+    level: [6, 8]
+  17195416: # galebats, was 9-10
+    level: [6, 8]
+  17195426: # galebats, was 9-10
+    level: [6, 8]
+  17195438: # galebats, was 10-10
+    level: [6, 8]
+  17195450: # galebats, was 10-10
+    level: [6, 8]
+  17195458: # galebats, was 10-10
+    level: [6, 8]

@@ -1,0 +1,14 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17428707: # tonberrydismayer, was 67-69
+    level: [61, 67]
+  17428718: # tonberrymaledictor, was 67-69
+    level: [61, 67]
+  17428719: # tonberrypursuer, was 67-69
+    level: [61, 67]
+  17428720: # tonberrystabber, was 67-69
+    level: [61, 67]
+  17428721: # tonberrydismayer, was 67-69
+    level: [61, 67]

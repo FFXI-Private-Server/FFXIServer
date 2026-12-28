@@ -1,0 +1,58 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17387858: # davoipugil, was 26-29
+    level: [20, 23]
+  17387859: # davoipugil, was 26-29
+    level: [20, 23]
+  17387860: # davoipugil, was 26-29
+    level: [20, 23]
+  17387862: # davoipugil, was 26-29
+    level: [20, 23]
+  17387863: # davoipugil, was 26-29
+    level: [20, 23]
+  17387864: # davoipugil, was 26-29
+    level: [20, 23]
+  17387871: # davoipugil, was 26-29
+    level: [20, 23]
+  17387872: # davoipugil, was 26-29
+    level: [20, 23]
+  17387873: # davoipugil, was 26-29
+    level: [20, 23]
+  17387875: # davoipugil, was 26-29
+    level: [20, 23]
+  17387876: # davoipugil, was 26-29
+    level: [20, 23]
+  17387877: # davoipugil, was 26-29
+    level: [20, 23]
+  17387879: # davoipugil, was 26-29
+    level: [20, 23]
+  17387880: # davoipugil, was 26-29
+    level: [20, 23]
+  17387881: # davoipugil, was 26-29
+    level: [20, 23]
+  17387887: # davoipugil, was 26-29
+    level: [20, 23]
+  17387888: # davoipugil, was 26-29
+    level: [20, 23]
+  17387889: # davoipugil, was 26-29
+    level: [20, 23]
+  17387891: # davoipugil, was 26-29
+    level: [20, 23]
+  17387892: # davoipugil, was 26-29
+    level: [20, 23]
+  17387893: # davoipugil, was 26-29
+    level: [20, 23]
+  17387895: # davoipugil, was 26-29
+    level: [20, 23]
+  17387896: # davoipugil, was 26-29
+    level: [20, 23]
+  17387897: # davoipugil, was 26-29
+    level: [20, 23]
+  17387899: # davoipugil, was 26-29
+    level: [20, 23]
+  17387900: # davoipugil, was 26-29
+    level: [20, 23]
+  17387901: # davoipugil, was 26-29
+    level: [20, 23]

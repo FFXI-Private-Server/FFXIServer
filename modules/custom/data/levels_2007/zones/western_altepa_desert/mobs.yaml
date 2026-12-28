@@ -1,0 +1,8 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17289453: # celphie, was 47-50
+    level: [47, 48]
+  17289560: # cactuarcantautor, was 55-59
+    level: [56, 56]

@@ -1,0 +1,773 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+# Besieged armies (level 119 here) use the levels LandSandBoat had before June 2026.
+
+spawns:
+  16973825: # mamooljasapper, was 119-119
+    level: [82, 84]
+  16973826: # mamooljahospitaler, was 119-119
+    level: [82, 84]
+  16973827: # mamooljafetial, was 119-119
+    level: [82, 84]
+  16973828: # mamooljaspotter, was 119-119
+    level: [82, 84]
+  16973829: # mamooljahandler, was 119-119
+    level: [82, 84]
+  16973830: # mamooljaslizard, was 119-119
+    level: [77, 79]
+  16973831: # mamooljacataphract, was 119-119
+    level: [82, 84]
+  16973832: # mamooljaswyvern, was 119-119
+    level: [78, 80]
+  16973833: # mamooljaentrancer, was 119-119
+    level: [82, 84]
+  16973834: # mamooljasapper, was 119-119
+    level: [82, 84]
+  16973835: # mamooljahospitaler, was 119-119
+    level: [82, 84]
+  16973836: # mamooljafetial, was 119-119
+    level: [82, 84]
+  16973837: # mamooljaspotter, was 119-119
+    level: [82, 84]
+  16973838: # mamooljahandler, was 119-119
+    level: [82, 84]
+  16973839: # mamooljaslizard, was 119-119
+    level: [77, 79]
+  16973840: # mamooljacataphract, was 119-119
+    level: [82, 84]
+  16973841: # mamooljaswyvern, was 119-119
+    level: [78, 80]
+  16973842: # mamooljaentrancer, was 119-119
+    level: [82, 84]
+  16973843: # mamooljasapper, was 119-119
+    level: [82, 84]
+  16973844: # mamooljahospitaler, was 119-119
+    level: [82, 84]
+  16973845: # mamooljafetial, was 119-119
+    level: [82, 84]
+  16973846: # mamooljaspotter, was 119-119
+    level: [82, 84]
+  16973847: # mamooljahandler, was 119-119
+    level: [82, 84]
+  16973848: # mamooljaslizard, was 119-119
+    level: [77, 79]
+  16973849: # mamooljacataphract, was 119-119
+    level: [82, 84]
+  16973850: # mamooljaswyvern, was 119-119
+    level: [78, 80]
+  16973851: # mamooljaentrancer, was 119-119
+    level: [82, 84]
+  16973852: # scoutpuk, was 119-119
+    level: [81, 83]
+  16973853: # scoutpuk, was 119-119
+    level: [81, 83]
+  16973854: # scoutpuk, was 119-119
+    level: [81, 83]
+  16973855: # scoutpuk, was 119-119
+    level: [81, 83]
+  16973856: # scoutpuk, was 119-119
+    level: [81, 83]
+  16973857: # raidraptor, was 119-119
+    level: [82, 84]
+  16973858: # raidraptor, was 119-119
+    level: [82, 84]
+  16973859: # raidraptor, was 119-119
+    level: [82, 84]
+  16973860: # raidraptor, was 119-119
+    level: [82, 84]
+  16973861: # raidraptor, was 119-119
+    level: [82, 84]
+  16973862: # attackziz, was 119-119
+    level: [82, 84]
+  16973863: # attackziz, was 119-119
+    level: [82, 84]
+  16973864: # attackziz, was 119-119
+    level: [82, 84]
+  16973865: # attackziz, was 119-119
+    level: [82, 84]
+  16973866: # attackziz, was 119-119
+    level: [82, 84]
+  16973867: # batteringbugard, was 119-119
+    level: [82, 84]
+  16973868: # batteringbugard, was 119-119
+    level: [82, 84]
+  16973869: # batteringbugard, was 119-119
+    level: [82, 84]
+  16973870: # batteringbugard, was 119-119
+    level: [82, 84]
+  16973871: # batteringbugard, was 119-119
+    level: [82, 84]
+  16973872: # warwyvern, was 119-119
+    level: [75, 80]
+  16973873: # warwyvern, was 119-119
+    level: [75, 80]
+  16973874: # warwyvern, was 119-119
+    level: [75, 80]
+  16973875: # warwyvern, was 119-119
+    level: [75, 80]
+  16973876: # warwyvern, was 119-119
+    level: [75, 80]
+  16973877: # poroggocharmer, was 119-119
+    level: [82, 84]
+  16973878: # poroggocharmer, was 119-119
+    level: [82, 84]
+  16973879: # poroggocharmer, was 119-119
+    level: [82, 84]
+  16973880: # poroggocharmer, was 119-119
+    level: [82, 84]
+  16973881: # poroggocharmer, was 119-119
+    level: [82, 84]
+  16973882: # phantasmalpuk, was 119-119
+    level: [80, 85]
+  16973883: # divepuk, was 119-119
+    level: [80, 85]
+  16973884: # divepuk, was 119-119
+    level: [80, 85]
+  16973885: # divepuk, was 119-119
+    level: [80, 85]
+  16973886: # divepuk, was 119-119
+    level: [80, 85]
+  16973887: # phantasmalpuk, was 119-119
+    level: [80, 85]
+  16973888: # divepuk, was 119-119
+    level: [80, 85]
+  16973889: # divepuk, was 119-119
+    level: [80, 85]
+  16973890: # divepuk, was 119-119
+    level: [80, 85]
+  16973891: # divepuk, was 119-119
+    level: [80, 85]
+  16973892: # fleetfingeredmobelja, was 119-119
+    level: [82, 84]
+  16973893: # mamooljaravager, was 119-119
+    level: [82, 84]
+  16973894: # mamooljaravager, was 119-119
+    level: [82, 84]
+  16973895: # mamooljaravager, was 119-119
+    level: [82, 84]
+  16973896: # brontobugard, was 119-119
+    level: [80, 85]
+  16973897: # bullbugard, was 119-119
+    level: [82, 84]
+  16973898: # bullbugard, was 119-119
+    level: [82, 84]
+  16973899: # bullbugard, was 119-119
+    level: [82, 84]
+  16973900: # gulooljaja, was 119-119
+    level: [85, 85]
+  16973901: # illuyankas, was 119-119
+    level: [68, 72]
+  16973902: # decimatormabelja, was 119-119
+    level: [85, 90]
+  16973903: # thunderclapsareelja, was 119-119
+    level: [85, 90]
+  16973904: # thunderboltpiraalja, was 119-119
+    level: [68, 72]
+  16973905: # panurgicryuboolja, was 119-119
+    level: [85, 90]
+  16973906: # sagelordmolaalja, was 119-119
+    level: [85, 90]
+  16973907: # strifelordbakoolja, was 119-119
+    level: [85, 90]
+  16973908: # mamooljaswyvern, was 119-119
+    level: [78, 80]
+  16973909: # mamooljaswyvern, was 119-119
+    level: [78, 80]
+  16973910: # mamooljaswyvern, was 119-119
+    level: [78, 80]
+  16973911: # eidolicqufeelja, was 119-119
+    level: [85, 85]
+  16973912: # eidolicqufeelja, was 119-119
+    level: [85, 85]
+  16973913: # eidolicqufeelja, was 119-119
+    level: [85, 85]
+  16973914: # eidolicqufeelja, was 119-119
+    level: [85, 85]
+  16973915: # eidolicqufeelja, was 119-119
+    level: [85, 85]
+  16973916: # eidolicqufeelja, was 119-119
+    level: [85, 85]
+  16973917: # eidolicqufeelja, was 119-119
+    level: [85, 85]
+  16973918: # eidolicqufeelja, was 119-119
+    level: [85, 85]
+  16973919: # searingvogaalja, was 119-119
+    level: [85, 85]
+  16973920: # scaldingfafoolja, was 119-119
+    level: [85, 90]
+  16973921: # gandaberunda, was 119-119
+    level: [80, 85]
+  16973922: # ravenouscolibri, was 119-119
+    level: [80, 85]
+  16973923: # ravenouscolibri, was 119-119
+    level: [80, 85]
+  16973924: # ravenouscolibri, was 119-119
+    level: [80, 85]
+  16973925: # devoteddarla, was 119-119
+    level: [80, 85]
+  16973926: # anguishedameretat, was 119-119
+    level: [80, 85]
+  16973927: # anguishedameretat, was 119-119
+    level: [80, 85]
+  16973928: # anguishedameretat, was 119-119
+    level: [80, 85]
+  16973929: # mamooljahussar, was 119-119
+    level: [82, 84]
+  16973930: # mamooljahussar, was 119-119
+    level: [82, 84]
+  16973931: # mamooljahussar, was 119-119
+    level: [82, 84]
+  16973932: # mamooljahussar, was 119-119
+    level: [82, 84]
+  16973933: # mamooljahussar, was 119-119
+    level: [82, 84]
+  16973934: # mamooljahussar, was 119-119
+    level: [82, 84]
+  16973935: # mamooljahussar, was 119-119
+    level: [82, 84]
+  16973936: # mamooljahussar, was 119-119
+    level: [82, 84]
+  16973937: # mamooljahussar, was 119-119
+    level: [82, 84]
+  16973938: # trollpaviser, was 119-119
+    level: [82, 84]
+  16973939: # trollstormer, was 119-119
+    level: [82, 84]
+  16973940: # trollhoplite, was 119-119
+    level: [82, 84]
+  16973941: # trollpezhetairoi, was 119-119
+    level: [82, 84]
+  16973942: # trollcannoneer, was 119-119
+    level: [82, 84]
+  16973943: # trollvelites, was 119-119
+    level: [82, 84]
+  16973944: # trollspeculator, was 119-119
+    level: [82, 84]
+  16973945: # trollsautomaton, was 119-119
+    level: [77, 79]
+  16973946: # trollpaviser, was 119-119
+    level: [82, 84]
+  16973947: # trollstormer, was 119-119
+    level: [82, 84]
+  16973948: # trollhoplite, was 119-119
+    level: [82, 84]
+  16973949: # trollpezhetairoi, was 119-119
+    level: [82, 84]
+  16973950: # trollcannoneer, was 119-119
+    level: [82, 84]
+  16973951: # trollvelites, was 119-119
+    level: [82, 84]
+  16973952: # trollspeculator, was 119-119
+    level: [82, 84]
+  16973953: # trollsautomaton, was 119-119
+    level: [77, 79]
+  16973954: # trollpaviser, was 119-119
+    level: [82, 84]
+  16973955: # trollstormer, was 119-119
+    level: [82, 84]
+  16973956: # trollhoplite, was 119-119
+    level: [82, 84]
+  16973957: # trollpezhetairoi, was 119-119
+    level: [82, 84]
+  16973958: # trollcannoneer, was 119-119
+    level: [82, 84]
+  16973959: # trollvelites, was 119-119
+    level: [82, 84]
+  16973960: # trollspeculator, was 119-119
+    level: [82, 84]
+  16973961: # trollsautomaton, was 119-119
+    level: [77, 79]
+  16973962: # flameeruca, was 119-119
+    level: [81, 83]
+  16973963: # flameeruca, was 119-119
+    level: [81, 83]
+  16973964: # flameeruca, was 119-119
+    level: [81, 83]
+  16973965: # flameeruca, was 119-119
+    level: [81, 83]
+  16973966: # flameeruca, was 119-119
+    level: [81, 83]
+  16973967: # warwamouracampa, was 119-119
+    level: [81, 83]
+  16973968: # warwamouracampa, was 119-119
+    level: [81, 83]
+  16973969: # warwamouracampa, was 119-119
+    level: [81, 83]
+  16973970: # warwamouracampa, was 119-119
+    level: [81, 83]
+  16973971: # warwamouracampa, was 119-119
+    level: [81, 83]
+  16973972: # incendiarybombs, was 119-119
+    level: [75, 80]
+  16973973: # incendiarybombs, was 119-119
+    level: [75, 80]
+  16973974: # incendiarybombs, was 119-119
+    level: [75, 80]
+  16973975: # incendiarybombs, was 119-119
+    level: [75, 80]
+  16973976: # incendiarybombs, was 119-119
+    level: [75, 80]
+  16973977: # fightingflan, was 119-119
+    level: [75, 80]
+  16973978: # fightingflan, was 119-119
+    level: [75, 80]
+  16973979: # fightingflan, was 119-119
+    level: [75, 80]
+  16973980: # fightingflan, was 119-119
+    level: [75, 80]
+  16973981: # fightingflan, was 119-119
+    level: [75, 80]
+  16973982: # siegescorpion, was 119-119
+    level: [75, 80]
+  16973983: # siegescorpion, was 119-119
+    level: [75, 80]
+  16973984: # siegescorpion, was 119-119
+    level: [75, 80]
+  16973985: # siegescorpion, was 119-119
+    level: [75, 80]
+  16973986: # siegescorpion, was 119-119
+    level: [75, 80]
+  16973987: # warwamoura, was 119-119
+    level: [75, 80]
+  16973988: # warwamoura, was 119-119
+    level: [75, 80]
+  16973989: # warwamoura, was 119-119
+    level: [75, 80]
+  16973990: # warwamoura, was 119-119
+    level: [75, 80]
+  16973991: # warwamoura, was 119-119
+    level: [75, 80]
+  16973992: # aerialtorpedo, was 119-119
+    level: [80, 85]
+  16973993: # bombshells, was 119-119
+    level: [81, 83]
+  16973994: # bombshells, was 119-119
+    level: [81, 83]
+  16973995: # bombshells, was 119-119
+    level: [81, 83]
+  16973996: # bombshells, was 119-119
+    level: [81, 83]
+  16973997: # aerialtorpedo, was 119-119
+    level: [80, 85]
+  16973998: # bombshells, was 119-119
+    level: [81, 83]
+  16973999: # bombshells, was 119-119
+    level: [81, 83]
+  16974000: # bombshells, was 119-119
+    level: [81, 83]
+  16974001: # bombshells, was 119-119
+    level: [81, 83]
+  16974002: # vyurvarjurthenimble, was 119-119
+    level: [80, 85]
+  16974003: # trollforager, was 119-119
+    level: [82, 84]
+  16974004: # trollforager, was 119-119
+    level: [82, 84]
+  16974005: # trollforager, was 119-119
+    level: [82, 84]
+  16974006: # killingclaw, was 119-119
+    level: [80, 85]
+  16974007: # slaughterousscorpion, was 119-119
+    level: [75, 80]
+  16974008: # slaughterousscorpion, was 119-119
+    level: [75, 80]
+  16974009: # slaughterousscorpion, was 119-119
+    level: [75, 80]
+  16974010: # gurfurlurthemenacing, was 119-119
+    level: [80, 85]
+  16974011: # gere, was 119-119
+    level: [68, 72]
+  16974012: # girzorhortheimprudent, was 119-119
+    level: [85, 85]
+  16974013: # surmerdartheunbridled, was 119-119
+    level: [85, 85]
+  16974014: # dartorgortheaustere, was 119-119
+    level: [85, 85]
+  16974015: # vorporlorthebarbaric, was 119-119
+    level: [85, 85]
+  16974016: # vorjirzurthevaliant, was 119-119
+    level: [85, 85]
+  16974017: # wordorbortheartificer, was 119-119
+    level: [85, 85]
+  16974018: # cobaltsentinel, was 119-119
+    level: [68, 72]
+  16974019: # whitesentinel, was 119-119
+    level: [68, 72]
+  16974020: # hazelsentinel, was 119-119
+    level: [68, 72]
+  16974021: # carminesentinel, was 119-119
+    level: [68, 72]
+  16974022: # xarhorkurtheclaviger, was 119-119
+    level: [80, 85]
+  16974023: # zurmurwurtheruthless, was 119-119
+    level: [80, 85]
+  16974024: # garma, was 119-119
+    level: [80, 85]
+  16974025: # wickeddahak, was 119-119
+    level: [80, 85]
+  16974026: # wickeddahak, was 119-119
+    level: [80, 85]
+  16974027: # wickeddahak, was 119-119
+    level: [80, 85]
+  16974028: # erawan, was 119-119
+    level: [80, 85]
+  16974029: # boisterousmarid, was 119-119
+    level: [80, 85]
+  16974030: # boisterousmarid, was 119-119
+    level: [80, 85]
+  16974031: # boisterousmarid, was 119-119
+    level: [80, 85]
+  16974032: # trolldestroyer, was 119-119
+    level: [82, 84]
+  16974033: # trolldestroyer, was 119-119
+    level: [82, 84]
+  16974034: # trolldestroyer, was 119-119
+    level: [82, 84]
+  16974035: # trolldestroyer, was 119-119
+    level: [82, 84]
+  16974036: # trolldestroyer, was 119-119
+    level: [82, 84]
+  16974037: # trolldestroyer, was 119-119
+    level: [82, 84]
+  16974038: # trolldestroyer, was 119-119
+    level: [82, 84]
+  16974039: # trolldestroyer, was 119-119
+    level: [82, 84]
+  16974040: # trolldestroyer, was 119-119
+    level: [82, 84]
+  16974041: # lamiaimmolator, was 119-119
+    level: [82, 84]
+  16974042: # lamiajaeger, was 119-119
+    level: [82, 84]
+  16974043: # lamiacommandress, was 119-119
+    level: [82, 84]
+  16974044: # lamiaselemental, was 119-119
+    level: [77, 79]
+  16974045: # lamiasavatar, was 119-119
+    level: [77, 79]
+  16974046: # lamiarover, was 119-119
+    level: [82, 84]
+  16974047: # merrowseafarer, was 119-119
+    level: [82, 84]
+  16974048: # merrowcantatrice, was 119-119
+    level: [82, 84]
+  16974049: # merrowshiranuhi, was 119-119
+    level: [82, 84]
+  16974050: # lamiaimmolator, was 119-119
+    level: [82, 84]
+  16974051: # lamiajaeger, was 119-119
+    level: [82, 84]
+  16974052: # lamiacommandress, was 119-119
+    level: [82, 84]
+  16974053: # lamiaselemental, was 119-119
+    level: [77, 79]
+  16974054: # lamiasavatar, was 119-119
+    level: [77, 79]
+  16974055: # lamiarover, was 119-119
+    level: [82, 84]
+  16974056: # merrowseafarer, was 119-119
+    level: [82, 84]
+  16974057: # merrowcantatrice, was 119-119
+    level: [82, 84]
+  16974058: # merrowshiranuhi, was 119-119
+    level: [82, 84]
+  16974059: # lamiaimmolator, was 119-119
+    level: [82, 84]
+  16974060: # lamiajaeger, was 119-119
+    level: [82, 84]
+  16974061: # lamiacommandress, was 119-119
+    level: [82, 84]
+  16974062: # lamiaselemental, was 119-119
+    level: [77, 79]
+  16974063: # lamiasavatar, was 119-119
+    level: [77, 79]
+  16974064: # lamiarover, was 119-119
+    level: [82, 84]
+  16974065: # merrowseafarer, was 119-119
+    level: [82, 84]
+  16974066: # merrowcantatrice, was 119-119
+    level: [82, 84]
+  16974067: # merrowshiranuhi, was 119-119
+    level: [82, 84]
+  16974068: # gespenst, was 119-119
+    level: [81, 83]
+  16974069: # gespenst, was 119-119
+    level: [81, 83]
+  16974070: # gespenst, was 119-119
+    level: [81, 83]
+  16974071: # gespenst, was 119-119
+    level: [81, 83]
+  16974072: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16974073: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16974074: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16974075: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16974076: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16974077: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16974078: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16974079: # draugarswyvern, was 119-119
+    level: [77, 77]
+  16974080: # assaultdraugar, was 119-119
+    level: [81, 83]
+  16974081: # draugarswyvern, was 119-119
+    level: [77, 77]
+  16974082: # assaultbhoot, was 119-119
+    level: [81, 83]
+  16974083: # assaultbhoot, was 119-119
+    level: [81, 83]
+  16974084: # assaultbhoot, was 119-119
+    level: [81, 83]
+  16974085: # assaultbhoot, was 119-119
+    level: [81, 83]
+  16974086: # assaultbhoot, was 119-119
+    level: [81, 83]
+  16974087: # qutrubextortionist, was 119-119
+    level: [75, 80]
+  16974088: # qutrubextortionist, was 119-119
+    level: [75, 80]
+  16974089: # qutrubextortionist, was 119-119
+    level: [75, 80]
+  16974090: # qutrubextortionist, was 119-119
+    level: [75, 80]
+  16974091: # qutrubwastrel, was 119-119
+    level: [75, 80]
+  16974092: # qutrubwastrel, was 119-119
+    level: [75, 80]
+  16974093: # qutrubwastrel, was 119-119
+    level: [75, 80]
+  16974094: # qutrubwastrel, was 119-119
+    level: [75, 80]
+  16974095: # expunger, was 119-119
+    level: [75, 80]
+  16974096: # expunger, was 119-119
+    level: [75, 80]
+  16974097: # expunger, was 119-119
+    level: [75, 80]
+  16974098: # expunger, was 119-119
+    level: [75, 80]
+  16974099: # expunger, was 119-119
+    level: [75, 80]
+  16974100: # bhootinvader, was 119-119
+    level: [81, 83]
+  16974101: # bhootintruder, was 119-119
+    level: [81, 83]
+  16974102: # bhootintruder, was 119-119
+    level: [81, 83]
+  16974103: # bhootintruder, was 119-119
+    level: [81, 83]
+  16974104: # bhootintruder, was 119-119
+    level: [81, 83]
+  16974105: # bhootinvader, was 119-119
+    level: [81, 83]
+  16974106: # bhootintruder, was 119-119
+    level: [81, 83]
+  16974107: # bhootintruder, was 119-119
+    level: [81, 83]
+  16974108: # bhootintruder, was 119-119
+    level: [81, 83]
+  16974109: # bhootintruder, was 119-119
+    level: [81, 83]
+  16974110: # lamiano4, was 119-119
+    level: [80, 85]
+  16974111: # lamiafreebooter, was 119-119
+    level: [81, 83]
+  16974112: # lamiafreebooter, was 119-119
+    level: [81, 83]
+  16974113: # lamiafreebooter, was 119-119
+    level: [81, 83]
+  16974114: # piningabazohn, was 119-119
+    level: [80, 85]
+  16974115: # qutrubforayer, was 119-119
+    level: [75, 80]
+  16974116: # qutrubforayer, was 119-119
+    level: [75, 80]
+  16974117: # qutrubforayer, was 119-119
+    level: [75, 80]
+  16974118: # medusa, was 119-119
+    level: [90, 95]
+  16974119: # nemeanlion, was 119-119
+    level: [68, 72]
+  16974120: # lamiano34, was 119-119
+    level: [85, 90]
+  16974121: # lamiano21, was 119-119
+    level: [85, 90]
+  16974122: # lamiano15, was 119-119
+    level: [85, 90]
+  16974123: # merrowno11, was 119-119
+    level: [85, 90]
+  16974124: # lamiano9, was 119-119
+    level: [85, 90]
+  16974125: # lamiaselemental, was 119-119
+    level: [77, 79]
+  16974126: # lamiaselemental, was 119-119
+    level: [77, 79]
+  16974127: # lamiaselemental, was 119-119
+    level: [77, 79]
+  16974128: # lamiasavatar, was 119-119
+    level: [77, 79]
+  16974129: # lamiasavatar, was 119-119
+    level: [77, 79]
+  16974130: # lamiasavatar, was 119-119
+    level: [77, 79]
+  16974131: # merrowno12, was 119-119
+    level: [85, 90]
+  16974132: # lamiano3, was 119-119
+    level: [85, 90]
+  16974133: # lamiano2, was 119-119
+    level: [85, 90]
+  16974134: # akhty, was 119-119
+    level: [80, 85]
+  16974135: # restlessapkallu, was 119-119
+    level: [80, 85]
+  16974136: # restlessapkallu, was 119-119
+    level: [80, 85]
+  16974137: # restlessapkallu, was 119-119
+    level: [80, 85]
+  16974138: # ikatere, was 119-119
+    level: [80, 85]
+  16974139: # festeringorobon, was 119-119
+    level: [80, 85]
+  16974140: # festeringorobon, was 119-119
+    level: [80, 85]
+  16974141: # festeringorobon, was 119-119
+    level: [80, 85]
+  16974142: # acrolith, was 119-119
+    level: [75, 80]
+  16974143: # acrolith, was 119-119
+    level: [75, 80]
+  16974144: # acrolith, was 119-119
+    level: [75, 80]
+  16974145: # acrolith, was 119-119
+    level: [75, 80]
+  16974146: # acrolith, was 119-119
+    level: [75, 80]
+  16974147: # acrolith, was 119-119
+    level: [75, 80]
+  16974148: # acrolith, was 119-119
+    level: [75, 80]
+  16974149: # acrolith, was 119-119
+    level: [75, 80]
+  16974150: # acrolith, was 119-119
+    level: [75, 80]
+  16974164: # volunteer, was 119-119
+    level: [75, 75]
+  16974165: # volunteer, was 119-119
+    level: [75, 75]
+  16974166: # volunteer, was 119-119
+    level: [75, 75]
+  16974167: # imperialtrooper, was 119-119
+    level: [75, 75]
+  16974168: # imperialtrooper, was 119-119
+    level: [75, 75]
+  16974169: # volunteer, was 119-119
+    level: [75, 75]
+  16974170: # volunteer, was 119-119
+    level: [75, 75]
+  16974171: # volunteer, was 119-119
+    level: [75, 75]
+  16974172: # imperialtrooper, was 119-119
+    level: [75, 75]
+  16974173: # imperialtrooper, was 119-119
+    level: [75, 75]
+  16974174: # immortalguard, was 119-119
+    level: [75, 75]
+  16974175: # immortalguard, was 119-119
+    level: [75, 75]
+  16974176: # volunteer, was 119-119
+    level: [75, 75]
+  16974177: # volunteer, was 119-119
+    level: [75, 75]
+  16974178: # imperialtrooper, was 119-119
+    level: [75, 75]
+  16974179: # imperialtrooper, was 119-119
+    level: [75, 75]
+  16974180: # immortalguard, was 119-119
+    level: [75, 75]
+  16974181: # volunteer, was 119-119
+    level: [75, 75]
+  16974182: # volunteer, was 119-119
+    level: [75, 75]
+  16974183: # imperialtrooper, was 119-119
+    level: [75, 75]
+  16974184: # imperialtrooper, was 119-119
+    level: [75, 75]
+  16974185: # immortalguard, was 119-119
+    level: [75, 75]
+  16974186: # volunteer, was 119-119
+    level: [75, 75]
+  16974187: # volunteer, was 119-119
+    level: [75, 75]
+  16974188: # imperialtrooper, was 119-119
+    level: [75, 75]
+  16974189: # imperialtrooper, was 119-119
+    level: [75, 75]
+  16974190: # immortalguard, was 119-119
+    level: [75, 75]
+  16974191: # volunteer, was 119-119
+    level: [75, 75]
+  16974192: # volunteer, was 119-119
+    level: [75, 75]
+  16974193: # imperialtrooper, was 119-119
+    level: [75, 75]
+  16974194: # imperialtrooper, was 119-119
+    level: [75, 75]
+  16974195: # immortalguard, was 119-119
+    level: [75, 75]
+  16974196: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974197: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974198: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974199: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974200: # qiqirnmine, was 119-119
+    level: [80, 85]
+  16974201: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974202: # qiqirnmine, was 119-119
+    level: [80, 85]
+  16974203: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974204: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974205: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974206: # qiqirnmine, was 119-119
+    level: [80, 85]
+  16974207: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974208: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974209: # qiqirnmine, was 119-119
+    level: [80, 85]
+  16974210: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974211: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974212: # qiqirnmine, was 119-119
+    level: [80, 85]
+  16974213: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974214: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974215: # qiqirnmine, was 119-119
+    level: [80, 85]
+  16974216: # qiqirnfreelance, was 119-119
+    level: [75, 75]
+  16974217: # goblinlansquenet, was 119-119
+    level: [75, 80]
+  16974218: # goblinlansquenet, was 119-119
+    level: [75, 80]
+  16974219: # goblinlansquenet, was 119-119
+    level: [75, 80]
+  16974220: # goblinlansquenet, was 119-119
+    level: [75, 80]
+  16974221: # goblinlansquenet, was 119-119
+    level: [75, 80]

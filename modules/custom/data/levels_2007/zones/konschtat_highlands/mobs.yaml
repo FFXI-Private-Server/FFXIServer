@@ -1,0 +1,46 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17219733: # amethystquadav, was 14-15
+    level: [8, 10]
+  17219753: # wolfzombie, was 12-13
+    level: [8, 10]
+  17219765: # wolfzombie, was 12-13
+    level: [8, 10]
+  17219786: # wolfzombie, was 12-13
+    level: [8, 10]
+  17219798: # wolfzombie, was 12-13
+    level: [8, 10]
+  17219808: # wolfzombie, was 12-13
+    level: [8, 10]
+  17219816: # strollingsapling, was 12-13
+    level: [7, 10]
+  17219817: # strollingsapling, was 12-13
+    level: [7, 10]
+  17219819: # goblinthug, was 12-13
+    level: [8, 10]
+  17219824: # goblinweaver, was 12-13
+    level: [8, 10]
+  17219825: # goblinweaver, was 12-13
+    level: [8, 10]
+  17219833: # goblinweaver, was 12-13
+    level: [8, 10]
+  17219839: # hugewasp, was 11-12
+    level: [7, 10]
+  17219840: # hugewasp, was 11-12
+    level: [7, 10]
+  17219851: # hugewasp, was 11-12
+    level: [7, 10]
+  17219852: # hugewasp, was 11-12
+    level: [7, 10]
+  17219853: # hugewasp, was 11-12
+    level: [7, 10]
+  17219908: # wolfzombie, was 12-13
+    level: [8, 10]
+  17219936: # wolfzombie, was 12-13
+    level: [8, 10]
+  17219945: # wolfzombie, was 12-13
+    level: [8, 10]
+  17219967: # wolfzombie, was 13-14
+    level: [8, 10]

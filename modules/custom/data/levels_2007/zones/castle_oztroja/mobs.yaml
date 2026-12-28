@@ -1,0 +1,28 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  17396115: # yagudoflagellant, was 69-71
+    level: [62, 66]
+  17396116: # yagudoprelate, was 69-71
+    level: [65, 69]
+  17396117: # yagudoflagellant, was 69-71
+    level: [62, 66]
+  17396118: # yagudoconductor, was 69-71
+    level: [63, 67]
+  17396120: # yagudoprelate, was 69-71
+    level: [65, 69]
+  17396121: # yagudoflagellant, was 69-71
+    level: [62, 66]
+  17396122: # yagudoconductor, was 69-71
+    level: [63, 67]
+  17396124: # yagudoprelate, was 69-71
+    level: [65, 69]
+  17396125: # yagudoconductor, was 69-71
+    level: [63, 67]
+  17396128: # yagudoflagellant, was 70-72
+    level: [62, 66]
+  17396129: # yagudoprelate, was 70-72
+    level: [65, 69]
+  17396130: # yagudoconductor, was 70-72
+    level: [63, 67]

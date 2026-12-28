@@ -1,0 +1,18 @@
+# Monster levels as they were in 2007-2008 (before the September 8, 2008 version update).
+# Source: https://ffxiclopedia.fandom.com zone page history up to September 7, 2008.
+
+spawns:
+  16998652: # lamiadeathdancer, was 81-83
+    level: [73, 75]
+  16998697: # lamiatoxophilite, was 81-83
+    level: [77, 80]
+  16998703: # lamiatoxophilite, was 81-83
+    level: [77, 80]
+  16998742: # lamieno9, was 80-85
+    level: [80, 80]
+  16998793: # lamiedeathdancer, was 81-83
+    level: [77, 80]
+  16998808: # lamietoxophilite, was 81-83
+    level: [77, 80]
+  16998812: # lamietoxophilite, was 81-83
+    level: [77, 80]
