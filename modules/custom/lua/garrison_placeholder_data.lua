@@ -5,10 +5,8 @@
 -- This is a temporary work around. Please contribute capture data!
 -- The correct data should be added to: globals/garrison_data.lua
 -----------------------------------
-require('modules/module_utils')
+require('scripts/globals/garrison')
 -----------------------------------
-local m = Module:new('garrison_placeholder_data')
-
 local additionalAllyLooks =
 {
     [20] =
@@ -142,16 +140,11 @@ local function addWeaponIfNecessary(look)
     return string.sub(look, 1, 30) .. weapon .. string.sub(look, 33, string.len(look))
 end
 
-m:addOverride('xi.garrison.getAllyInfo', function(zoneID, zoneData, nationID)
-    -- Get the original allyInfo table (getAllyInfo() returns a temporary, so it's safe to
-    -- modify it in-flight)
-    local allyInfoTable = super(zoneID, zoneData, nationID)
-
-    -- Augment it with additional looks from additionalAllyLooks and addWeaponIfNecessary()
-    for _, lookCode in pairs(additionalAllyLooks[zoneData.levelCap][nationID]) do
-        local updatedLookCode = addWeaponIfNecessary(lookCode)
-        table.insert(allyInfoTable.looks, updatedLookCode)
+-- Added once, when the server starts. Regions held by beastmen have no allies, so no Garrison either.
+for levelCap, nations in pairs(additionalAllyLooks) do
+    for nationID, looks in pairs(nations) do
+        for _, lookCode in ipairs(looks) do
+            table.insert(xi.garrison.allyLooks[levelCap][nationID], addWeaponIfNecessary(lookCode))
+        end
     end
-
-    return allyInfoTable
-end)
+end

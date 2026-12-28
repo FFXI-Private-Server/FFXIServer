@@ -420,9 +420,11 @@ void CCharUpdatePacket::updateWith(CCharEntity* PChar, ENTITYUPDATE type, uint8 
 
     if (packet->SendFlg.Name)
     {
-        const char* charName     = PChar->getName().c_str();
-        size_t      charNameSize = strlen(charName); // Don't use string.size() because it may not account for the null terminator. c_str() guarantees a null terminator
-        std::memcpy(packet->name, charName, std::min(sizeof(packet->name), charNameSize));
+        // Modules can show a different name above a player's head, such as a tag in front of it.
+        const char* charName     = PChar->isRenamed ? PChar->packetName.c_str() : PChar->getName().c_str();
+        size_t      charNameSize = std::min(strlen(charName), sizeof(packet->name) - 1); // Don't use string.size() because it may not account for the null terminator. c_str() guarantees a null terminator
+        std::memset(packet->name, 0, sizeof(packet->name));
+        std::memcpy(packet->name, charName, charNameSize);
 
         // For some reason, if you align the Name's null terminator on the edge of the packet, it cuts off the last character of the name.
         // Add 4 for this alignment issue, even if overkill sometimes.
