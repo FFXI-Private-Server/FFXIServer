@@ -41,6 +41,7 @@
 custom/lua/test_npcs_in_gm_home.lua
 
 # FFXIOnline: level 75, Zilart + Promathia + Aht Urhgan
+custom/lua/announce_login_zone.lua
 custom/data/levels_2007
 era/data/tvr/mob_droplist_removal
 era/data/rov/mob_droplist_removal
