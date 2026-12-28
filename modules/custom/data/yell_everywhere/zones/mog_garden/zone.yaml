@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/mog_garden/zone.yaml.
+
+misc: [mogmenu, los_player_block, yell]

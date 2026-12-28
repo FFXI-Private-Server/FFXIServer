@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/hall_of_transference/zone.yaml.
+
+misc: [mazurka, tractor, pet, trust, los_player_block, yell]

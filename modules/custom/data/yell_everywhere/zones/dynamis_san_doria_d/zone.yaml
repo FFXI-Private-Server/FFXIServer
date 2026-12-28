@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/dynamis_san_doria_d/zone.yaml.
+
+misc: [tractor, pet, treasure, trust, los_player_block, yell]

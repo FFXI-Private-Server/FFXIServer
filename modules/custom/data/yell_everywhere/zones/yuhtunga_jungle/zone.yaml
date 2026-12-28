@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/yuhtunga_jungle/zone.yaml.
+
+misc: [fellow, mount, mazurka, tractor, pet, trust, yell]

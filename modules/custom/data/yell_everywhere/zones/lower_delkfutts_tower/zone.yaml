@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/lower_delkfutts_tower/zone.yaml.
+
+misc: [escape, fellow, mazurka, tractor, pet, trust, los_player_block, yell]

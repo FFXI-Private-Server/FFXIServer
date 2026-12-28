@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/hall_of_the_gods/zone.yaml.
+
+misc: [mazurka, los_player_block, yell]

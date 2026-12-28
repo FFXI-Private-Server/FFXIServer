@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/dynamis_bastok/zone.yaml.
+
+misc: [mazurka, tractor, pet, trust, los_player_block, yell]

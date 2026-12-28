@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/reisenjima_henge/zone.yaml.
+
+misc: [trust, no_soultrapper, yell]

@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/phomiuna_aqueducts/zone.yaml.
+
+misc: [escape, mazurka, tractor, pet, trust, los_player_block, yell]

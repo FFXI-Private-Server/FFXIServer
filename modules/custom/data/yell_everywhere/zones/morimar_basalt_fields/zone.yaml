@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/morimar_basalt_fields/zone.yaml.
+
+misc: [mount, mazurka, tractor, pet, trust, no_soultrapper, yell]

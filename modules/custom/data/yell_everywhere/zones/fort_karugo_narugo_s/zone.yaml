@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/fort_karugo_narugo_s/zone.yaml.
+
+misc: [fellow, mount, mazurka, tractor, pet, trust, los_player_block, yell]

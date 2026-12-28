@@ -90,7 +90,12 @@ common.say = function(player, message, name)
     end)
 end
 
+-- The AI players don't take part in the events.
 common.givePoints = function(player, amount)
+    if player:getCharVar('AIPlayer') == 1 then
+        return
+    end
+
     player:incrementCharVar(common.pointsVar, amount)
     player:incrementCharVar(common.totalPointsVar, amount)
     common.tell(player, string.format('You earn %d event points. You now have %d.', amount, player:getCharVar(common.pointsVar)))

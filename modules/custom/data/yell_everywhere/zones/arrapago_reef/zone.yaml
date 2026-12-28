@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/arrapago_reef/zone.yaml.
+
+misc: [escape, mazurka, tractor, pet, trust, yell]

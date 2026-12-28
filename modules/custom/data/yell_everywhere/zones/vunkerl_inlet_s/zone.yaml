@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/vunkerl_inlet_s/zone.yaml.
+
+misc: [fellow, mount, mazurka, tractor, pet, trust, yell]

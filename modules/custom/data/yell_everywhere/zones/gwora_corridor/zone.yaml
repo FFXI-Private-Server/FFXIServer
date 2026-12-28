@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/gwora_corridor/zone.yaml.
+
+misc: [yell]

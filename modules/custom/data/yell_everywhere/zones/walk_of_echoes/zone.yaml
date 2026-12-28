@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/walk_of_echoes/zone.yaml.
+
+misc: [pet, los_player_block, yell]

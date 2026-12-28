@@ -27,6 +27,11 @@ local openingDecoration = '\129\154'
 local closingDecoration = '\129\154'
 
 local checkWorldFirstServerVar = function(player, varName, worldMessage)
+    -- World firsts are for people, not for the AI players.
+    if player:getCharVar('AIPlayer') == 1 then
+        return
+    end
+
     local worldFirst = string.format('WF_%s', varName)
     local worldTime  = string.format('WT_%s', varName)
 

@@ -1,0 +1,3 @@
+# /yell works in every zone. The list replaces the one in data/zones/maquette_abdhaljs_legion_b/zone.yaml.
+
+misc: [fellow, mazurka, tractor, pet, trust, los_player_block, yell]
