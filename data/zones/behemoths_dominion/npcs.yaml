@@ -19,7 +19,6 @@ npcs:
         model: 52
       moving: 1
     status:  normal
-    content: abyssea
 
   17297460:
     script:       Treasure_Casket

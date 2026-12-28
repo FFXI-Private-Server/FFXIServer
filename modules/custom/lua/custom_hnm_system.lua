@@ -22,7 +22,7 @@ local hnmSystem = Module:new('custom_HNM_System')
 -- Module enable/disable
 -----------------------------------
 -- Do not use along era_HNM_System module. Choose one or the other.
-hnmSystem:setEnabled(false)
+hnmSystem:setEnabled(true)
 
 -----------------------------------
 -- Dragon's Aery: Fafnir, Nidhogg
@@ -50,6 +50,13 @@ hnmSystem:addOverride('xi.zones.Dragons_Aery.Zone.onInitialize', function(zone)
     end
 end)
 
+-- Timed kings wait to be found, so they can't leave after 90 seconds like a traded one.
+hnmSystem:addOverride('xi.zones.Dragons_Aery.mobs.Fafnir.onMobInitialize', function(mob)
+    super(mob)
+
+    mob:setMobMod(xi.mobMod.IDLE_DESPAWN, 0)
+end)
+
 hnmSystem:addOverride('xi.zones.Dragons_Aery.mobs.Fafnir.onMobDespawn', function(mob)
     super(mob)
 
@@ -63,7 +70,7 @@ hnmSystem:addOverride('xi.zones.Dragons_Aery.mobs.Fafnir.onMobDespawn', function
     xi.mob.updateNMSpawnPoint(dragonsAeryID.mob.FAFNIR)
 end)
 
-hnmSystem:addOverride('xi.zones.Dragons_Aery.npcs.qm0.onTrade', function(player, npc, trade)
+hnmSystem:addOverride('xi.zones.Dragons_Aery.npcs.qm_fafnir.onTrade', function(player, npc, trade)
     if
         not GetMobByID(dragonsAeryID.mob.FAFNIR):isSpawned() and
         not GetMobByID(dragonsAeryID.mob.NIDHOGG):isSpawned() and
@@ -100,6 +107,13 @@ hnmSystem:addOverride('xi.zones.Valley_of_Sorrows.Zone.onInitialize', function(z
     end
 end)
 
+-- Timed kings wait to be found, so they can't leave after 90 seconds like a traded one.
+hnmSystem:addOverride('xi.zones.Valley_of_Sorrows.mobs.Adamantoise.onMobInitialize', function(mob)
+    super(mob)
+
+    mob:setMobMod(xi.mobMod.IDLE_DESPAWN, 0)
+end)
+
 hnmSystem:addOverride('xi.zones.Valley_of_Sorrows.mobs.Adamantoise.onMobDespawn', function(mob)
     super(mob)
 
@@ -113,7 +127,7 @@ hnmSystem:addOverride('xi.zones.Valley_of_Sorrows.mobs.Adamantoise.onMobDespawn'
     xi.mob.updateNMSpawnPoint(valleySorrowsID.mob.ADAMANTOISE)
 end)
 
-hnmSystem:addOverride('xi.zones.Valley_of_Sorrows.npcs.qm1.onTrade', function(player, npc, trade)
+hnmSystem:addOverride('xi.zones.Valley_of_Sorrows.npcs.qm_adamantoise.onTrade', function(player, npc, trade)
     if
         not GetMobByID(valleySorrowsID.mob.ADAMANTOISE):isSpawned() and
         not GetMobByID(valleySorrowsID.mob.ASPIDOCHELONE):isSpawned() and
@@ -150,6 +164,13 @@ hnmSystem:addOverride('xi.zones.Behemoths_Dominion.Zone.onInitialize', function(
     end
 end)
 
+-- Timed kings wait to be found, so they can't leave after 90 seconds like a traded one.
+hnmSystem:addOverride('xi.zones.Behemoths_Dominion.mobs.Behemoth.onMobInitialize', function(mob)
+    super(mob)
+
+    mob:setMobMod(xi.mobMod.IDLE_DESPAWN, 0)
+end)
+
 hnmSystem:addOverride('xi.zones.Behemoths_Dominion.mobs.Behemoth.onMobDespawn', function(mob)
     super(mob)
 
@@ -163,7 +184,7 @@ hnmSystem:addOverride('xi.zones.Behemoths_Dominion.mobs.Behemoth.onMobDespawn', 
     xi.mob.updateNMSpawnPoint(behemothDomID.mob.BEHEMOTH)
 end)
 
-hnmSystem:addOverride('xi.zones.Behemoths_Dominion.npcs.qm2.onTrade', function(player, npc, trade)
+hnmSystem:addOverride('xi.zones.Behemoths_Dominion.npcs.qm_behemoth.onTrade', function(player, npc, trade)
     if
         not GetMobByID(behemothDomID.mob.BEHEMOTH):isSpawned() and
         not GetMobByID(behemothDomID.mob.KING_BEHEMOTH):isSpawned() and
