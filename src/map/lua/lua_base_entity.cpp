@@ -288,7 +288,7 @@ void CLuaBaseEntity::messageText(CLuaBaseEntity* PLuaBaseEntity, uint16 messageI
             {
                 face = faceArg.as<uint8>();
             }
-            else if (faceArg.get_type() == sol::type::number)
+            else if (faceArg.is<bool>() && faceArg.as<bool>())
             {
                 face = worldAngle(PTarget->loc.p, m_PBaseEntity->loc.p);
             }
@@ -311,7 +311,10 @@ void CLuaBaseEntity::messageText(CLuaBaseEntity* PLuaBaseEntity, uint16 messageI
     {
         PTarget->m_TargID       = m_PBaseEntity->targid;
         PTarget->loc.p.rotation = face;
-        PTarget->updatemask |= UPDATE_POS;
+        if (PTarget->loc.zone)
+        {
+            PTarget->loc.zone->UpdateEntityPacket(PTarget, ENTITY_UPDATE, UPDATE_POS);
+        }
     }
 
     if (auto player = dynamic_cast<CCharEntity*>(m_PBaseEntity))
@@ -15331,7 +15334,7 @@ auto CLuaBaseEntity::isTandemActive() -> bool
  *  TODO    : Make these multiple casts easier to read
  ************************************************************************/
 
-auto CLuaBaseEntity::addBurden(uint8 element, uint8 burden) -> uint8
+auto CLuaBaseEntity::addBurden(uint8 element, int8 burden) -> uint8
 {
     if (static_cast<CBattleEntity*>(m_PBaseEntity)->PPet && static_cast<CPetEntity*>(static_cast<CBattleEntity*>(m_PBaseEntity)->PPet)->getPetType() == xi::PetType::Automaton)
     {
