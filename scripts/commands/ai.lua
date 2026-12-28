@@ -2,6 +2,7 @@
 -- func: ai bring
 -- desc: For every player. Brings the AI players in this zone to you.
 --       It never moves people, and leaves AI players alone who are in someone else's party.
+-- Only AI players move, never people.
 -----------------------------------
 ---@type TCommand
 local commandObj = {}
