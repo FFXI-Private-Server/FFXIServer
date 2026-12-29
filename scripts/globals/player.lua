@@ -1,4 +1,5 @@
 require('scripts/globals/abyssea')
+require('scripts/globals/all_maps')
 require('scripts/globals/gear_sets')
 require('scripts/globals/power_level')
 require('scripts/globals/quests')
@@ -265,6 +266,9 @@ xi.player.onGameIn = function(player, firstLogin, zoning)
 
     -- Everybody gets a linkpearl for the linkshell of the server
     xi.worldLinkshell.onGameIn(player)
+
+    -- And every map
+    xi.allMaps.onGameIn(player)
 
     -- Enforce that gameLogin is always set to 0 once this method exits
     -- This assists with ensuring Abyssea visitant status is handled properly on logins
