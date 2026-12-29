@@ -20,6 +20,7 @@ local commands =
 {
     { name = 'help',        text = '!help - shows this list.' },
     { name = 'pl',          text = '!pl - below level 10, outside cities: a level 50 white mage comes and heals you. !pl off sends it away.' },
+    { name = 'signet',      text = '!signet - gives you your nation\'s signet, anywhere. It lasts as long as one from a city guard.' },
     { name = 'ai',          text = '!ai bring - brings the AI players in this zone to you.' },
     { name = 'linkpearl',   text = '!linkpearl or !linkshell - a new FFXI-Online-Chat linkpearl, if you lost yours.' },
     { name = 'linkshell' }, -- in the line above
