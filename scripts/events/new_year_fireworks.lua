@@ -14,8 +14,8 @@ fireworks.isOn      = fireworks.isOn or false
 local look = '0x0000470100000000000000000000000000000000' -- Model 327
 
 -- The fireworks burst 150 yalms over the launcher and 40 to 65 to its side, so it stands deep under the ground
--- to have them just above the roofs.
-local depth = 110
+-- to have them above the roofs. After a change here, what stands is taken away and placed again.
+local depth = 90
 
 -- { x, y, z } of the ground
 fireworks.places =
@@ -35,6 +35,22 @@ fireworks.places =
     [xi.zone.PORT_JEUNO        ] = { {  -20.000,   0.000,    0.000 }, {  -77.000,   0.000,    0.000 } },
     [xi.zone.RULUDE_GARDENS    ] = { {    0.000,   3.000,    0.000 }, {  -70.000,   5.600,   -8.000 } },
 }
+
+if fireworks.depth ~= depth then
+    for _, ids in pairs(fireworks.launchers) do
+        for _, id in ipairs(ids) do
+            local npc = GetNPCByID(id)
+            if npc then
+                npc:setStatus(xi.status.INVISIBLE)
+            end
+        end
+    end
+
+    fireworks.launchers = {}
+    fireworks.isOn      = false
+end
+
+fireworks.depth = depth
 
 fireworks.enabledCheck = function()
     local month = JstMonth()
