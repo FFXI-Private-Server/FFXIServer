@@ -1110,6 +1110,12 @@ end
 function CBaseEntity:addLinkpearl(lsname, equip)
 end
 
+---@param invSlot integer
+---@param lsNum integer
+---@return boolean
+function CBaseEntity:equipLinkshell(invSlot, lsNum)
+end
+
 ---@class LinkshellConciergeSlot
 ---@field groupId integer
 ---@field groupKey integer

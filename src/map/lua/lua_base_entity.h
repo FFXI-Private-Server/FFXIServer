@@ -298,6 +298,7 @@ public:
     auto getCurrentGPItem(uint8 guildId) const -> std::tuple<uint16, uint16>;
     auto breakLinkshell(const std::string& lsname) -> bool;
     auto addLinkpearl(const std::string& lsname, bool equip) -> bool;
+    auto equipLinkshell(uint8 invSlot, uint8 lsNum) -> bool;
 
     // Trading
     auto getContainerSize(uint8 locationID) -> uint8;

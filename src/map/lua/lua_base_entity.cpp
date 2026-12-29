@@ -5293,21 +5293,59 @@ auto CLuaBaseEntity::addLinkpearl(const std::string& lsname, bool equip) -> bool
 
     if (equip)
     {
-        auto* PInserted = static_cast<CItemLinkshell*>(PChar->getStorage(xi::Container::Inventory)->GetItem(slotID));
-        linkshell::AddOnlineMember(PChar, PInserted, 2);
-        if (!PChar->bindEquip(SLOT_LINK2, PInserted))
-        {
-            linkshell::DelOnlineMember(PChar, PInserted);
-            return false;
-        }
-
-        PChar->pushPacket<GP_SERV_COMMAND_ITEM_LIST>(PInserted, ItemLockFlg::Linkshell);
-        charutils::SaveCharEquip(PChar);
-        PChar->pushPacket<GP_SERV_COMMAND_GROUP_COMLINK>(PChar, PInserted->GetLSID());
-        PChar->pushPacket<GP_SERV_COMMAND_ITEM_ATTR>(PInserted, xi::Container::Inventory, PInserted->getSlotID());
-        PChar->pushPacket<GP_SERV_COMMAND_ITEM_SAME>(PChar);
-        charutils::LoadInventory(PChar);
+        return equipLinkshell(slotID, 2);
     }
+    return true;
+}
+
+/************************************************************************
+ *  Function: equipLinkshell()
+ *  Purpose : Puts a linkshell item from the inventory in an empty linkshell slot (1 or 2)
+ *  Example : player:equipLinkshell(item:getSlotID(), 1)
+ *  Notes   : The inventory must not be reloaded after this, the equipped item would point at freed memory
+ ************************************************************************/
+
+auto CLuaBaseEntity::equipLinkshell(uint8 invSlot, uint8 lsNum) -> bool
+{
+    auto* PChar = dynamic_cast<CCharEntity*>(m_PBaseEntity);
+    if (!PChar || (lsNum != 1 && lsNum != 2))
+    {
+        return false;
+    }
+
+    const auto slot  = lsNum == 1 ? SLOT_LINK1 : SLOT_LINK2;
+    auto*      PItem = PChar->getStorage(xi::Container::Inventory)->GetItem(invSlot);
+    if (!PItem || !PItem->isType(ITEM_LINKSHELL) || PItem->isBusy() || PChar->getLinkshell(slot))
+    {
+        return false;
+    }
+
+    auto* PLinkshell = static_cast<CItemLinkshell*>(PItem);
+    if (PLinkshell->GetLSID() == 0 || PLinkshell->GetLSType() == LSTYPE_BROKEN)
+    {
+        return false;
+    }
+
+    linkshell::AddOnlineMember(PChar, PLinkshell, lsNum);
+    if (!PChar->bindEquip(slot, PLinkshell))
+    {
+        linkshell::DelOnlineMember(PChar, PLinkshell);
+        return false;
+    }
+
+    if (lsNum == 1)
+    {
+        PChar->updatemask |= UPDATE_HP;
+    }
+
+    PChar->pushPacket<GP_SERV_COMMAND_ITEM_LIST>(PLinkshell, ItemLockFlg::Linkshell);
+    charutils::SaveCharStats(PChar);
+    charutils::SaveCharEquip(PChar);
+    PChar->pushPacket<GP_SERV_COMMAND_GROUP_COMLINK>(PChar, lsNum);
+    PChar->pushPacket<GP_SERV_COMMAND_ITEM_ATTR>(PLinkshell, xi::Container::Inventory, invSlot);
+    PChar->pushPacket<GP_SERV_COMMAND_ITEM_SAME>(PChar);
+    PChar->pushPacket<CCharStatusPacket>(PChar);
+
     return true;
 }
 
@@ -20821,6 +20859,7 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("getCurrentGPItem", CLuaBaseEntity::getCurrentGPItem);
     SOL_REGISTER("breakLinkshell", CLuaBaseEntity::breakLinkshell);
     SOL_REGISTER("addLinkpearl", CLuaBaseEntity::addLinkpearl);
+    SOL_REGISTER("equipLinkshell", CLuaBaseEntity::equipLinkshell);
 
     // Trading
     SOL_REGISTER("getContainerSize", CLuaBaseEntity::getContainerSize);

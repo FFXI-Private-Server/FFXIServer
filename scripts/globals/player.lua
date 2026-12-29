@@ -2,6 +2,7 @@ require('scripts/globals/abyssea')
 require('scripts/globals/gear_sets')
 require('scripts/globals/quests')
 require('scripts/globals/teleports')
+require('scripts/globals/world_linkshell')
 require('scripts/events/login_campaign')
 -----------------------------------
 require('scripts/quests/full_speed_ahead')
@@ -260,6 +261,9 @@ xi.player.onGameIn = function(player, firstLogin, zoning)
         -- Login Campaign rewards points once daily
         xi.events.loginCampaign.onGameIn(playerArg)
     end)
+
+    -- Everybody gets a linkpearl for the World linkshell
+    xi.worldLinkshell.onGameIn(player)
 
     -- Enforce that gameLogin is always set to 0 once this method exits
     -- This assists with ensuring Abyssea visitant status is handled properly on logins
