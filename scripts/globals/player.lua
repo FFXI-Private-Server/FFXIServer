@@ -1,5 +1,6 @@
 require('scripts/globals/abyssea')
 require('scripts/globals/gear_sets')
+require('scripts/globals/power_level')
 require('scripts/globals/quests')
 require('scripts/globals/teleports')
 require('scripts/globals/world_linkshell')
@@ -274,6 +275,7 @@ xi.player.onPlayerDeath = function(player)
 end
 
 xi.player.onPlayerLevelUp = function(player)
+    xi.powerLevel.onLevelUp(player)
 end
 
 xi.player.onPlayerLevelDown = function(player)

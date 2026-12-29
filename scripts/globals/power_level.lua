@@ -1,0 +1,153 @@
+-----------------------------------
+-- !pl: a level 50 white mage of the AI players keeps a beginner healed.
+--
+-- The player asks with !pl. The program of the AI players sees that, picks a free healer and has it say "!pl go",
+-- which only the healers can. It moves the healer to the player, never the player. Every zone can be a process
+-- of its own, so the zones pass it on: healer's zone -> player's zone (where exactly?) -> healer's zone (go there).
+-- The healer stays out of the party. Inside, its level would take away the player's experience.
+-----------------------------------
+xi = xi or {}
+xi.powerLevel = xi.powerLevel or {}
+
+local endLevel  = 10
+local wantedVar = '[PL]Wanted'
+local healerVar = '[PL]Healer'
+local keepFor   = 24 * 60 * 60
+
+local function tell(player, message)
+    player:printToPlayer(message, xi.msg.channel.SYSTEM_3, '')
+end
+
+-- Nobody can make a character with brackets in the name.
+local function isAI(player)
+    return player:getName():sub(1, 4) == '[AI]' or player:getCharVar('AIPlayer') == 1
+end
+
+-- The level of the job itself, also while level sync lowers it
+local function isTooHigh(player)
+    return player:getJobLevel(player:getMainJob()) >= endLevel
+end
+
+local function isInCity(player)
+    return player:inMogHouse() or bit.band(player:getZone():getTypeMask(), xi.zoneType.CITY) ~= 0
+end
+
+local function canBeReached(player)
+    local closed = bit.bor(xi.zoneType.DYNAMIS, xi.zoneType.INSTANCED)
+
+    return not isInCity(player) and
+        not player:isInEvent() and
+        not player:getBattlefield() and
+        not player:getInstance() and
+        bit.band(player:getZone():getTypeMask(), closed) == 0
+end
+
+-----------------------------------
+-- For the player
+-----------------------------------
+
+xi.powerLevel.onCommand = function(player, text)
+    if isAI(player) then
+        return
+    end
+
+    if text == 'off' or text == 'stop' then
+        if player:getCharVar(wantedVar) == 1 then
+            player:setCharVar(wantedVar, 0)
+            tell(player, 'Your healer leaves. Say !pl to get one again.')
+        else
+            tell(player, 'You have no healer.')
+        end
+    elseif isTooHigh(player) then
+        tell(player, string.format('Healers are for players below level %u.', endLevel))
+    elseif not canBeReached(player) then
+        tell(player, 'Healers don\'t come here. Go outside the city and say !pl there.')
+    elseif player:getCharVar(wantedVar) == 1 then
+        tell(player, 'You already asked for a healer. If they are all busy, you get the next free one. !pl off ends it.')
+    else
+        player:setCharVar(wantedVar, 1, GetSystemTime() + keepFor)
+        tell(player, string.format('A healer is coming and stays with you until level %u. If they are all busy, you get the next free one. !pl off ends it.', endLevel))
+    end
+end
+
+xi.powerLevel.onLevelUp = function(player)
+    if player:getCharVar(wantedVar) == 1 and isTooHigh(player) then
+        player:setCharVar(wantedVar, 0)
+        tell(player, string.format('You reached level %u, so your healer leaves. Good luck!', endLevel))
+    end
+end
+
+-----------------------------------
+-- For the healers
+-----------------------------------
+
+xi.powerLevel.onGo = function(healer, playerId, zoneId)
+    if
+        not isAI(healer) or
+        healer:getCharVar(healerVar) ~= 1 or
+        healer:isInEvent() or
+        healer:isDead() or
+        not playerId or
+        not zoneId or
+        not xi.powerLevel.isZone(zoneId)
+    then
+        return
+    end
+
+    if zoneId == healer:getZoneID() then
+        xi.powerLevel.whereIs(playerId, healer:getID(), zoneId)
+    else
+        SendLuaFuncStringToZone(healer:getZoneID(), zoneId, string.format('xi.powerLevel.whereIs(%u, %u, %u)', playerId, healer:getID(), healer:getZoneID()))
+    end
+end
+
+xi.powerLevel.isZone = function(zoneId)
+    for _, id in pairs(xi.zone) do
+        if id == zoneId then
+            return zoneId > 0
+        end
+    end
+
+    return false
+end
+
+-- In the player's zone
+xi.powerLevel.whereIs = function(playerId, healerId, healerZoneId)
+    local player = GetPlayerByID(playerId)
+
+    if not player or isAI(player) or player:getCharVar(wantedVar) ~= 1 then
+        return
+    end
+
+    if isTooHigh(player) then -- changed jobs
+        player:setCharVar(wantedVar, 0)
+        return
+    end
+
+    if not canBeReached(player) then
+        return
+    end
+
+    local zoneId = player:getZoneID()
+    if zoneId == healerZoneId then
+        xi.powerLevel.arrive(healerId, player:getXPos(), player:getYPos(), player:getZPos(), player:getRotPos(), zoneId)
+    else
+        SendLuaFuncStringToZone(zoneId, healerZoneId, string.format('xi.powerLevel.arrive(%u, %.3f, %.3f, %.3f, %u, %u)',
+            healerId, player:getXPos(), player:getYPos(), player:getZPos(), player:getRotPos(), zoneId))
+    end
+end
+
+-- In the healer's zone
+xi.powerLevel.arrive = function(healerId, x, y, z, rot, zoneId)
+    local healer = GetPlayerByID(healerId)
+
+    if not healer or healer:getCharVar(healerVar) ~= 1 then
+        return
+    end
+
+    if healer:getZoneID() == zoneId then
+        healer:setPos(x, y, z, rot)
+    else
+        healer:setPos(x, y, z, rot, zoneId)
+    end
+end
