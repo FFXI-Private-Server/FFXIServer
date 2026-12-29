@@ -13,7 +13,11 @@ fireworks.isOn      = fireworks.isOn or false
 
 local look = '0x0000470100000000000000000000000000000000' -- Model 327
 
--- { x, y, z }. The client only shows what is within 50 yalms.
+-- The fireworks burst 150 yalms over the launcher and 40 to 65 to its side, so it stands deep under the ground
+-- to have them just above the roofs.
+local depth = 110
+
+-- { x, y, z } of the ground
 fireworks.places =
 {
     [xi.zone.SOUTHERN_SAN_DORIA] = { {    0.000,   2.000,   -4.000 }, { -103.000,   2.000,  -10.000 }, {  104.000,   2.000,  -12.000 }, {  140.000, -2.000, 140.000 } },
@@ -45,22 +49,25 @@ fireworks.isNight = function()
     return hour >= 18 or hour < 6
 end
 
-local function place(zone, spot)
+local function place(zone, spot, rotation)
     local npc = zone:insertDynamicEntity({
         objtype              = xi.objType.NPC,
         name                 = '     ',
         look                 = look,
         x                    = spot[1],
-        y                    = spot[2],
+        y                    = spot[2] + depth,
         z                    = spot[3],
-        rotation             = 0,
+        rotation             = rotation,
         widescan             = 0,
         entityFlags          = 2075,
         namevis              = 64,
         releaseIdOnDisappear = true,
     })
 
-    return npc and npc:getID()
+    if npc then
+        npc:setNpcAlwaysRelevant(true) -- Too deep to be in anyone's range
+        return npc:getID()
+    end
 end
 
 fireworks.show = function(isOn)
@@ -70,8 +77,8 @@ fireworks.show = function(isOn)
         if zone then
             if isOn and not fireworks.launchers[zoneId] then
                 local ids = {}
-                for _, spot in ipairs(spots) do
-                    table.insert(ids, place(zone, spot))
+                for index, spot in ipairs(spots) do
+                    table.insert(ids, place(zone, spot, index * 80 % 256))
                 end
 
                 fireworks.launchers[zoneId] = ids
