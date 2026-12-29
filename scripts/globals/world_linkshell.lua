@@ -1,13 +1,13 @@
 -----------------------------------
 -- The linkshell for everybody: every player gets one linkpearl, once, and can ask for a new one with !linkpearl.
 -- It was made in the game, and its owner has the linkshell itself. lsName is its name in the table linkshells,
--- where a character that the server can't show is a 9.
+-- where the dashes are 9s.
 -----------------------------------
 xi = xi or {}
 xi.worldLinkshell = xi.worldLinkshell or {}
 
 local lsName   = 'FFXI9Online9Chat'
-local showName = 'FFXI Online Chat'
+local showName = 'FFXI-Online-Chat'
 local givenVar = '[World]pearlGiven'
 local broken   = 4
 
