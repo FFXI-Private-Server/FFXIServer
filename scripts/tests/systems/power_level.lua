@@ -34,6 +34,13 @@ describe('!pl', function()
         assert(not wanted(), 'not ended')
     end)
 
+    it('is asked for again', function()
+        command.onTrigger(player)
+        command.onTrigger(player)
+        assert(wanted(), 'asking again ended it')
+        assert(player:getLocalVar('[PL]Again') > GetSystemTime(), 'not passed on')
+    end)
+
     it('is not for level 10', function()
         player:setLevel(10)
         command.onTrigger(player)

@@ -9,10 +9,12 @@
 xi = xi or {}
 xi.powerLevel = xi.powerLevel or {}
 
-local endLevel  = 10
-local wantedVar = '[PL]Wanted'
-local healerVar = '[PL]Healer'
-local keepFor   = 24 * 60 * 60
+local endLevel   = 10
+local wantedVar  = '[PL]Wanted'
+local healerVar  = '[PL]Healer'
+local againVar   = '[PL]Again'
+local keepFor    = 24 * 60 * 60
+local againAfter = 15
 
 local function tell(player, message)
     player:printToPlayer(message, xi.msg.channel.SYSTEM_3, '')
@@ -63,7 +65,13 @@ xi.powerLevel.onCommand = function(player, text)
     elseif not canBeReached(player) then
         tell(player, 'Healers don\'t come here. Go outside the city and say !pl there.')
     elseif player:getCharVar(wantedVar) == 1 then
-        tell(player, 'You already asked for a healer. If they are all busy, you get the next free one. !pl off ends it.')
+        -- Asked again: the later end of the variable tells the program to let the old healer go and pick one anew
+        if player:getLocalVar(againVar) <= GetSystemTime() then
+            player:setLocalVar(againVar, GetSystemTime() + againAfter)
+            player:setCharVar(wantedVar, 1, GetSystemTime() + keepFor)
+        end
+
+        tell(player, 'Your old healer is let go and a new one is coming. If they are all busy, you get the next free one. !pl off ends it.')
     else
         player:setCharVar(wantedVar, 1, GetSystemTime() + keepFor)
         tell(player, string.format('A healer is coming and stays with you until level %u. If they are all busy, you get the next free one. !pl off ends it.', endLevel))
