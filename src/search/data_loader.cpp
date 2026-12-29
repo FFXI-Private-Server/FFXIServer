@@ -263,7 +263,17 @@ auto CDataLoader::GetAHItemsToCategory(uint8 ahCategoryID, const std::vector<Auc
         }
     };
 
-    // Stable, so the itemid order from the query breaks the remaining ties.
+    // The order under the player's own sorts: the highest level first, and what is above the server's level cap last.
+    const auto maxLevel = static_cast<int64>(settings::get<uint8>("main.MAX_LEVEL"));
+    std::ranges::stable_sort(
+        rows,
+        std::ranges::greater{},
+        [&](const SortableItem& row)
+        {
+            return std::pair(row.level <= maxLevel, row.level);
+        });
+
+    // Stable, so that order breaks the remaining ties.
     std::ranges::stable_sort(
         rows,
         [&](const SortableItem& lhs, const SortableItem& rhs)
