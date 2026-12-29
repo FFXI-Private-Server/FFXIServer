@@ -10,8 +10,7 @@ xi.events.starlightCelebration.entities = xi.events.starlightCelebration.entitie
 local event = SeasonalEvent:new('StarlightCelebration')
 
 xi.events.starlightCelebration.enabledCheck = function()
-    local month = JstMonth()
-    return month == 12
+    return false -- Turned off. For all of December: return JstMonth() == 12
 end
 
 event:setEnableCheck(xi.events.starlightCelebration.enabledCheck)
