@@ -129,6 +129,11 @@ end
 -- Desc: Drop rate check, calculates all drop rate modifiers.
 -----------------------------------
 local function dropChance(player)
+    -- 0 turns caskets off, also for players with a bonus to finding them.
+    if xi.settings.main.CASKET_DROP_RATE <= 0 then
+        return false
+    end
+
     -----------------------------------
     -- NOTES: 10% base drop rate.
     -- Super Kupowers(Myriad Mystery Boxes) adds 10% drop rate to the base rate.
