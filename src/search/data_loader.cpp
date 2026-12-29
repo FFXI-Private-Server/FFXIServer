@@ -231,11 +231,19 @@ auto CDataLoader::GetAHItemsToCategory(uint8 ahCategoryID, const std::vector<Auc
         });
     }
 
-    const auto compareKey = [](const SortableItem& lhs, const SortableItem& rhs, const AuctionParam key) -> std::weak_ordering
+    const auto maxLevel = static_cast<int64>(settings::get<uint8>("main.MAX_LEVEL"));
+
+    const auto compareKey = [maxLevel](const SortableItem& lhs, const SortableItem& rhs, const AuctionParam key) -> std::weak_ordering
     {
         switch (key)
         {
             case AuctionParam::Level:
+                // Nobody can use what is above the server's level cap: it goes below all that is not.
+                if (const auto order = (lhs.level <= maxLevel) <=> (rhs.level <= maxLevel); order != 0)
+                {
+                    return order;
+                }
+
                 // Retail breaks level ties by item level, then superior level.
                 return std::tie(lhs.level, lhs.itemLevel, lhs.superiorLevel) <=> std::tie(rhs.level, rhs.itemLevel, rhs.superiorLevel);
             case AuctionParam::Damage:
@@ -264,7 +272,6 @@ auto CDataLoader::GetAHItemsToCategory(uint8 ahCategoryID, const std::vector<Auc
     };
 
     // The order under the player's own sorts: the highest level first, and what is above the server's level cap last.
-    const auto maxLevel = static_cast<int64>(settings::get<uint8>("main.MAX_LEVEL"));
     std::ranges::stable_sort(
         rows,
         std::ranges::greater{},
