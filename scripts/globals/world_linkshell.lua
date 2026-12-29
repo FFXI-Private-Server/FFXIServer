@@ -15,6 +15,11 @@ local function tell(player, message)
     player:printToPlayer(message, xi.msg.channel.SYSTEM_3, '')
 end
 
+-- The AI players never get one.
+local function isAI(player)
+    return player:getCharVar('AIPlayer') == 1 or player:getName():sub(1, 4) == '[AI]'
+end
+
 -- Its linkshell, pearlsack or linkpearl, wherever the player keeps it. What is in the recycle bin has been thrown away.
 local function findOwn(player, only)
     for _, itemId in ipairs({ xi.item.LINKSHELL, xi.item.PEARLSACK, xi.item.LINKPEARL }) do
@@ -54,7 +59,7 @@ end
 
 -- Called whenever a player enters a zone.
 xi.worldLinkshell.onGameIn = function(player)
-    if player:getCharVar(givenVar) == 1 or player:getCharVar('AIPlayer') == 1 then
+    if player:getCharVar(givenVar) == 1 or isAI(player) then
         return
     end
 
@@ -86,7 +91,9 @@ end
 
 -- !linkshell and !linkpearl
 xi.worldLinkshell.onCommand = function(player)
-    if findOwn(player) then
+    if isAI(player) then
+        return
+    elseif findOwn(player) then
         tell(player, 'You already have a linkpearl for the ' .. showName .. ' linkshell. Look in your items, storage and Mog House too.')
     elseif player:getFreeSlotsCount() == 0 then
         tell(player, 'Your inventory is full. Make room for the linkpearl first.')
