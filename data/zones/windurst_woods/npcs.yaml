@@ -3192,7 +3192,6 @@ npcs:
       moving: 1
     status:   normal
     widescan: true
-    content:  soa
 
   17764538:
     script:       HomePoint#3
@@ -3205,7 +3204,6 @@ npcs:
       moving: 1
     status:   normal
     widescan: true
-    content:  soa
 
   17764539:
     script:       HomePoint#4
@@ -3218,7 +3216,6 @@ npcs:
       moving: 1
     status:   normal
     widescan: true
-    content:  soa
 
   17764540:
     script:       HomePoint#5
@@ -3231,7 +3228,6 @@ npcs:
       moving: 1
     status:   normal
     widescan: true
-    content:  soa
 
   17764541:
     script:       Mushuhi-Metahi

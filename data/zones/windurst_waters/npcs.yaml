@@ -2858,7 +2858,6 @@ npcs:
       moving: 1
     status:   normal
     widescan: true
-    content:  soa
 
   17752218:
     script:       HomePoint#3
@@ -2871,7 +2870,6 @@ npcs:
       moving: 1
     status:   normal
     widescan: true
-    content:  soa
 
   17752219:
     script:       HomePoint#4
@@ -2884,7 +2882,6 @@ npcs:
       moving: 1
     status:   normal
     widescan: true
-    content:  soa
 
   17752220:
     script:       HomePoint#5
