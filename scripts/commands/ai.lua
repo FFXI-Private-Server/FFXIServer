@@ -14,6 +14,7 @@ commandObj.cmdprops =
 }
 
 local waitSeconds = 10
+local mostMoved   = 18 -- hundreds of them can be in a city
 local waitVar     = '[AI]BringAgain'
 
 local function tell(player, message)
@@ -55,6 +56,12 @@ local function bring(player)
     local moved = 0
     local taken = 0
     local busy  = 0
+    local free  = {}
+    local mine  = {}
+
+    for _, member in pairs(player:getParty()) do
+        mine[member:getID()] = true
+    end
 
     for _, other in pairs(player:getZone():getPlayers()) do
         if isAI(other) and other:getID() ~= player:getID() then
@@ -63,10 +70,19 @@ local function bring(player)
             elseif other:inMogHouse() or other:isInEvent() or other:getBattlefield() then
                 busy = busy + 1
             else
-                other:setPos(player:getXPos(), player:getYPos(), player:getZPos(), player:getRotPos())
-                moved = moved + 1
+                -- Your own party comes first, then whoever is nearest
+                table.insert(free, { player = other, order = mine[other:getID()] and -1 or player:checkDistance(other) })
             end
         end
+    end
+
+    table.sort(free, function(a, b)
+        return a.order < b.order
+    end)
+
+    for i = 1, math.min(#free, mostMoved) do
+        free[i].player:setPos(player:getXPos(), player:getYPos(), player:getZPos(), player:getRotPos())
+        moved = moved + 1
     end
 
     if moved > 0 then
@@ -74,6 +90,10 @@ local function bring(player)
         tell(player, string.format('Brought %u AI player%s to you.', moved, moved == 1 and '' or 's'))
     elseif taken + busy == 0 then
         tell(player, 'There are no AI players in this zone.')
+    end
+
+    if #free > moved then
+        tell(player, string.format('%u more are in this zone. Only the nearest %u come.', #free - moved, mostMoved))
     end
 
     if taken > 0 then
