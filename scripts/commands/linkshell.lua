@@ -1,6 +1,6 @@
 -----------------------------------
 -- func: linkshell
--- desc: For every player. A linkpearl for the World linkshell, if you don't have one.
+-- desc: For every player. A linkpearl for the linkshell for everybody, if you don't have one.
 -----------------------------------
 ---@type TCommand
 local commandObj = {}

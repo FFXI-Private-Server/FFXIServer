@@ -1,16 +1,15 @@
 -----------------------------------
--- The World linkshell: every player gets one linkpearl, once, and can ask for a new one with !linkshell.
--- Its row in the table linkshells has the color. The owner has its number in the character variable
--- [World]owner, and gets the linkshell itself instead of a pearl.
+-- The linkshell for everybody: every player gets one linkpearl, once, and can ask for a new one with !linkpearl.
+-- It was made in the game, and its owner has the linkshell itself. lsName is its name in the table linkshells,
+-- where a character that the server can't show is a 9.
 -----------------------------------
 xi = xi or {}
 xi.worldLinkshell = xi.worldLinkshell or {}
 
-local lsName   = 'World'
+local lsName   = 'FFXI9Online9Chat'
+local showName = 'FFXI Online Chat'
 local givenVar = '[World]pearlGiven'
-local ownerVar = '[World]owner'
 local broken   = 4
-local color    = { r = 3, g = 7, b = 15, a = 15 }
 
 local function tell(player, message)
     player:printToPlayer(message, xi.msg.channel.SYSTEM_3, '')
@@ -39,24 +38,8 @@ local function give(player)
         return false
     end
 
-    local shellId = player:getCharVar(ownerVar)
-    local ok      = false
-
-    if shellId > 0 then
-        ok = player:addItem({
-            id     = xi.item.LINKSHELL,
-            exdata = { groupId = shellId, color = color, flag = 1, name = lsName },
-        }) ~= nil
-    else
-        -- Never let addLinkpearl equip it on programs without equipLinkshell: that leaves the equipped item pointing at freed memory.
-        ok = player:addLinkpearl(lsName, false)
-    end
-
-    if not ok then
-        return false
-    end
-
-    return true
+    -- addLinkpearl is not asked to equip it: programs without equipLinkshell would leave the equipped item pointing at freed memory.
+    return player:addLinkpearl(lsName, false)
 end
 
 -- Only the first time. Later on, what players wear is up to them.
@@ -91,9 +74,9 @@ xi.worldLinkshell.onGameIn = function(player)
         elseif give(playerArg) then
             playerArg:setCharVar(givenVar, 1)
             if equip(playerArg) then
-                tell(playerArg, 'You received a linkpearl for the World linkshell and wear it now. Everybody can talk there.')
+                tell(playerArg, 'You received a linkpearl for the ' .. showName .. ' linkshell and wear it now. Everybody can talk there.')
             else
-                tell(playerArg, 'You received a linkpearl for the World linkshell, where everybody can talk. Equip it from your items to join.')
+                tell(playerArg, 'You received a linkpearl for the ' .. showName .. ' linkshell, where everybody can talk. Equip it from your items to join.')
             end
 
             tell(playerArg, 'If you lose it, type !linkpearl for a new one.')
@@ -104,11 +87,11 @@ end
 -- !linkshell and !linkpearl
 xi.worldLinkshell.onCommand = function(player)
     if findOwn(player) then
-        tell(player, 'You already have a linkpearl for the World linkshell. Look in your items, storage and Mog House too.')
+        tell(player, 'You already have a linkpearl for the ' .. showName .. ' linkshell. Look in your items, storage and Mog House too.')
     elseif player:getFreeSlotsCount() == 0 then
         tell(player, 'Your inventory is full. Make room for the linkpearl first.')
     elseif give(player) then
-        tell(player, 'Here is your linkpearl for the World linkshell. Equip it from your items to join.')
+        tell(player, 'Here is your linkpearl for the ' .. showName .. ' linkshell. Equip it from your items to join.')
     else
         tell(player, 'The linkpearl could not be made right now. Please try again later.')
     end

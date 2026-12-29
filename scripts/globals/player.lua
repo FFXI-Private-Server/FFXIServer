@@ -262,7 +262,7 @@ xi.player.onGameIn = function(player, firstLogin, zoning)
         xi.events.loginCampaign.onGameIn(playerArg)
     end)
 
-    -- Everybody gets a linkpearl for the World linkshell
+    -- Everybody gets a linkpearl for the linkshell of the server
     xi.worldLinkshell.onGameIn(player)
 
     -- Enforce that gameLogin is always set to 0 once this method exits
