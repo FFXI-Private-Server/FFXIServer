@@ -94,6 +94,7 @@ local cures =
 {
     [xi.magic.spell.CURE_II ] = { [xi.job.WHM] = 11, [xi.job.RDM] = 14 },
     [xi.magic.spell.CURE_III] = { [xi.job.WHM] = 21, [xi.job.RDM] = 26 },
+    [xi.magic.spell.POISONA ] = { [xi.job.WHM] = 6 },
 }
 
 -- They hardly ever find these scrolls, and people in their party die without them.
@@ -133,6 +134,37 @@ xi.powerLevel.onGo = function(healer, playerId, zoneId)
         xi.powerLevel.whereIs(playerId, healer:getID(), zoneId)
     else
         SendLuaFuncStringToZone(healer:getZoneID(), zoneId, string.format('xi.powerLevel.whereIs(%u, %u, %u)', playerId, healer:getID(), healer:getZoneID()))
+    end
+end
+
+-- A healer is not in the party, so its program can not see what is wrong with the player. It asks "!pl look <id>".
+local ailments =
+{
+    sleep  = { xi.effect.SLEEP_I, xi.effect.SLEEP_II, xi.effect.LULLABY },
+    poison = { xi.effect.POISON },
+}
+
+xi.powerLevel.onLook = function(healer, playerId)
+    if not isAI(healer) or healer:getCharVar(healerVar) ~= 1 or not playerId then
+        return
+    end
+
+    local player = GetPlayerByID(playerId)
+    if
+        not player or
+        player:getZoneID() ~= healer:getZoneID() or
+        player:getCharVar(wantedVar) ~= 1
+    then
+        return
+    end
+
+    for name, effects in pairs(ailments) do
+        for _, effect in ipairs(effects) do
+            if player:hasStatusEffect(effect) then
+                tell(healer, string.format('[PL] %u %s', playerId, name))
+                break
+            end
+        end
     end
 end
 

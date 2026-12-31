@@ -96,6 +96,22 @@ describe('!pl', function()
         assert(healer:checkDistance(player) > 100, 'someone else used it')
     end)
 
+    it('tells the healer about sleep and poison, and nobody else', function()
+        local told = {}
+        stub('CBaseEntity.printToPlayer', function(_, message)
+            table.insert(told, message)
+        end)
+
+        player:setCharVar('[PL]Wanted', 1)
+        player:addStatusEffect(xi.effect.SLEEP_I, { power = 1, duration = 60, origin = player })
+        command.onTrigger(player, 'look', player:getID())
+        assert(#told == 0, 'told the player')
+
+        healer:setPos(player:getXPos(), player:getYPos(), player:getZPos())
+        command.onTrigger(healer, 'look', player:getID())
+        assert(#told == 1 and told[1] == string.format('[PL] %u sleep', player:getID()), told[1] or 'nothing told')
+    end)
+
     it('teaches AI players the cures of their level, and nobody else', function()
         local mage = xi.test.world:spawnPlayer({ zone = xi.zone.WEST_RONFAURE, job = xi.job.WHM, level = 20 })
         xi.powerLevel.learnCures(mage)
