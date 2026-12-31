@@ -208,6 +208,7 @@ xi.experiencePoints.calculate = function(member, mob, data)
     local sanctionBonus   = xi.experiencePoints.getSanctionBonus(member, data.regionId)
     local totalBonus      = dedicationBonus + math.floor(experiencePoints * (member:getMod(xi.mod.EXP_BONUS) + rhapsodiesBonus + sanctionBonus) / 100)
 
+    -- The New Year's Ring doubles all of it
     experiencePoints = math.max(experiencePoints + totalBonus, 0) * xi.newYearRing.multiplier(member)
 
     return { exp = math.floor(experiencePoints), chainActive = chainActive, chainWindow = chainWindow }
