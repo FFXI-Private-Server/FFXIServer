@@ -270,6 +270,14 @@ xi.player.onGameIn = function(player, firstLogin, zoning)
     -- And every map
     xi.allMaps.onGameIn(player)
 
+    -- The AI players are no new adventurers: no question mark at their name
+    if
+        player:getNewPlayer() and
+        (player:getCharVar('AIPlayer') == 1 or player:getName():sub(1, 4) == '[AI]')
+    then
+        player:setNewPlayer(false)
+    end
+
     -- Enforce that gameLogin is always set to 0 once this method exits
     -- This assists with ensuring Abyssea visitant status is handled properly on logins
     player:setLocalVar('gameLogin', 0)
