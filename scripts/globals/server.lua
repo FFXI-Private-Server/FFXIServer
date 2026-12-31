@@ -2,6 +2,7 @@
 require('scripts/events/handler')
 require('scripts/events/new_year_fireworks')
 require('scripts/globals/new_year_ring')
+require('scripts/globals/nm_watch')
 -----------------------------------
 xi = xi or {}
 xi.server = xi.server or {}
@@ -18,6 +19,7 @@ xi.server.onTimeServerTick = function()
     xi.rentalChocobo.onTimeServerTick()
     xi.events.newYearFireworks.onTimeServerTick()
     xi.newYearRing.onTimeServerTick()
+    xi.nmWatch.onTimeServerTick()
 end
 
 -- Message for use with SmallPacket0x04B
