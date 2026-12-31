@@ -33,6 +33,16 @@ describe('AI players\' fireworks', function()
         assert(player:getFreeSlotsCount() >= free - 1, 'more than one stack')
     end)
 
+    it('fit into a full bag', function()
+        player:changeContainerSize(xi.inv.INVENTORY, 30 - player:getContainerSize(xi.inv.INVENTORY))
+        player:addItem({ id = xi.item.ONION_SWORD, quantity = player:getFreeSlotsCount(), silent = true })
+        assert(player:getFreeSlotsCount() == 0, 'the bag is not full')
+
+        enter(xi.zone.EAST_RONFAURE)
+        assert(player:getItemCount(item) == 99, 'with a full bag: ' .. player:getItemCount(item))
+        assert(player:getContainerSize(xi.inv.INVENTORY) == 35, 'bag size: ' .. player:getContainerSize(xi.inv.INVENTORY))
+    end)
+
     it('are not for people', function()
         player:setCharVar('AIPlayer', 0)
         enter(xi.zone.EAST_RONFAURE)
