@@ -108,3 +108,77 @@ describe('!ai bind', function()
         assert(healer[2] == '[AI] unbind 7' and tank[1] == '[AI] unbind 7' and #friend == 0, 'not let go')
     end)
 end)
+
+describe('!ai bring', function()
+    local command = require('scripts/commands/ai')
+    ---@type CClientEntityPair
+    local player
+    ---@type CClientEntityPair
+    local friend
+    local names
+
+    before_each(function()
+        player = xi.test.world:spawnPlayer({ zone = xi.zone.WEST_RONFAURE })
+        friend = xi.test.world:spawnPlayer({ zone = xi.zone.WEST_RONFAURE })
+        names  = {}
+
+        -- Only the far zone matters, and characters here have no brackets in their names
+        stub('SendLuaFuncStringToZone', function(_, zoneId, text)
+            table.insert(names, { zone = zoneId, text = text })
+        end)
+    end)
+
+    local function together()
+        player.actions:inviteToParty(friend)
+        friend.actions:acceptPartyInvite()
+        friend:gotoZone(xi.zone.PORT_JEUNO)
+        assert(friend:getLeaderID() == player:getLeaderID(), 'no party')
+    end
+
+    local function sentTo(zoneId)
+        for _, sent in ipairs(names) do
+            if sent.zone == zoneId then
+                return sent.text
+            end
+        end
+    end
+
+    local function run(text, asAI)
+        if asAI then
+            text = text:gsub("other:getName%(%):sub%(1, 4%) == '%[AI%]'", 'true')
+        end
+
+        names = {}
+        assert(loadstring(text))()
+    end
+
+    it('calls the party from every other zone, once a minute', function()
+        together()
+        command.onTrigger(player, 'bring')
+        assert(sentTo(xi.zone.PORT_JEUNO), 'far zone not asked')
+        assert(not sentTo(xi.zone.WEST_RONFAURE), 'asked its own zone')
+
+        names = {}
+        command.onTrigger(player, 'bring')
+        assert(#names == 0, 'twice in a minute')
+        local left = player:getCharVar('[AI]BringAgain') - GetSystemTime()
+        assert(left > 50 and left <= 60, 'wait: ' .. left)
+    end)
+
+    it('moves AI players of the party, and never people', function()
+        together()
+        command.onTrigger(player, 'bring')
+        local text = sentTo(xi.zone.PORT_JEUNO)
+
+        run(text)
+        assert(#names == 0, 'a person was called')
+        run(text, true)
+        assert(#names == 1 and names[1].zone == xi.zone.WEST_RONFAURE and names[1].text:find('is on the way'), 'nobody came')
+        run(names[1].text)
+    end)
+
+    it('leaves other parties alone, and asks nobody when solo', function()
+        command.onTrigger(player, 'bring')
+        assert(#names == 0, 'asked while solo')
+    end)
+end)

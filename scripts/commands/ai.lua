@@ -1,6 +1,7 @@
 -----------------------------------
 -- func: ai bring
--- desc: For every player. Brings the AI players in this zone to you.
+-- desc: For every player. Brings the AI players in your party to you from any zone, and those in this zone.
+--       It can be used once a minute.
 --       It never moves people, and leaves AI players alone who are in someone else's party.
 -- Only AI players move, people never do.
 -- func: ai bind / ai unbind
@@ -21,7 +22,7 @@ commandObj.cmdprops =
     parameters = 's'
 }
 
-local waitSeconds = 10
+local waitSeconds = 60
 local mostMoved   = 18 -- hundreds of them can be in a city
 local waitVar     = '[AI]BringAgain'
 local backSeconds = 240
@@ -84,17 +85,65 @@ local function isTaken(player, aiPlayer)
     return withPerson
 end
 
+-- Every zone can be a process of its own, and a process only knows the party members that are in it.
+-- So each zone gets this to run: it sends the party's AI players over and tells the caller who is coming.
+local farCall = [[
+    local partyId, callerId, x, y, z, rot, zoneId = %u, %u, %.3f, %.3f, %.3f, %u, %u
+    local zone = GetZone(%u)
+    for _, other in pairs(zone and zone:getPlayers() or {}) do
+        if
+            other:getName():sub(1, 4) == '[AI]' and
+            other:checkSoloPartyAlliance() > 0 and
+            other:getLeaderID() == partyId
+        then
+            local name  = other:getName()
+            local comes = not (other:isDead() or other:inMogHouse() or other:isInEvent() or other:getBattlefield() or other:getInstance())
+            if comes then
+                other:setPos(x, y, z, rot, zoneId)
+            end
+
+            SendLuaFuncStringToZone(zone:getID(), zoneId, string.format(
+                'local caller = GetPlayerByID(%%u) if caller then caller:printToPlayer(%%q, xi.msg.channel.SYSTEM_3, "") end',
+                callerId, name .. (comes and ' is on the way to you.' or ' can\'t come right now.')))
+        end
+    end
+]]
+
+local function bringFromAfar(player)
+    if player:checkSoloPartyAlliance() == 0 then
+        return
+    end
+
+    local here = player:getZoneID()
+
+    for _, zoneId in pairs(xi.zone) do
+        if zoneId > 0 and zoneId ~= here then
+            SendLuaFuncStringToZone(here, zoneId, string.format(farCall,
+                player:getLeaderID(), player:getID(), player:getXPos(), player:getYPos(), player:getZPos(), player:getRotPos(), here, zoneId))
+        end
+    end
+end
+
 local function bring(player)
-    if player:inMogHouse() or player:isInEvent() or player:getBattlefield() then
+    if
+        player:inMogHouse() or
+        player:isInEvent() or
+        player:getBattlefield() or
+        player:getInstance()
+    then
         tell(player, 'You can\'t bring AI players here.')
         return
     end
 
     local now = GetSystemTime()
-    if player:getLocalVar(waitVar) > now then
-        tell(player, string.format('You can do that again in %u seconds.', player:getLocalVar(waitVar) - now))
+    local again = player:getCharVar(waitVar) -- also counts after changing zones
+    if again > now then
+        tell(player, string.format('You can do that again in %u seconds.', again - now))
         return
     end
+
+    player:setCharVar(waitVar, now + waitSeconds, now + waitSeconds)
+    bringFromAfar(player)
 
     local moved = 0
     local taken = 0
@@ -129,9 +178,8 @@ local function bring(player)
     end
 
     if moved > 0 then
-        player:setLocalVar(waitVar, now + waitSeconds)
         tell(player, string.format('Brought %u AI player%s to you.', moved, moved == 1 and '' or 's'))
-    elseif taken + busy == 0 then
+    elseif taken + busy == 0 and player:checkSoloPartyAlliance() == 0 then
         tell(player, 'There are no AI players in this zone.')
     end
 
@@ -233,7 +281,7 @@ commandObj.onTrigger = function(player, text)
     elseif word == 'bind' or word == 'unbind' then
         bind(player, word == 'bind')
     else
-        tell(player, '!ai bring - brings the AI players in this zone to you.')
+        tell(player, '!ai bring - brings the AI players in your party to you from any zone, and those in this zone. Once a minute.')
         tell(player, '!ai bind - your party\'s AI white mages, black mages and summoners stay where they stand. !ai unbind ends it.')
     end
 end

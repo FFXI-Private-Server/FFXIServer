@@ -28,7 +28,7 @@ local commands =
 
     { heading = '-- AI players --' },
     { name = 'pl',          text = '!pl - below level 10, outside cities: a level 50 white mage comes and heals you. !pl off sends it away.' },
-    { name = 'ai',          text = '!ai bring - brings the AI players in this zone to you.' },
+    { name = 'ai',          text = '!ai bring - brings the AI players in your party to you from any zone, and those in this zone. Once a minute.' },
     { name = 'ai',          text = '!ai bind - your party\'s AI white mages, black mages and summoners stay where they stand and keep casting.' },
     { name = 'ai',          text = '!ai unbind - lets them move again.' },
 
