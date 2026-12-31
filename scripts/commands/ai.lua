@@ -5,6 +5,9 @@
 -- Only AI players move, people never do.
 -- func: ai go <zone number>
 -- desc: Only for AI players, from level 10. Takes them from a town to an outpost, Selbina or Mhaura.
+-- func: ai back <x> <y> <z>
+-- desc: Only for AI players. When one has been stuck for five minutes, its program asks for this
+--       with the place where players enter the zone.
 -----------------------------------
 ---@type TCommand
 local commandObj = {}
@@ -18,6 +21,8 @@ commandObj.cmdprops =
 local waitSeconds = 10
 local mostMoved   = 18 -- hundreds of them can be in a city
 local waitVar     = '[AI]BringAgain'
+local backSeconds = 240
+local backVar     = '[AI]BackAgain'
 
 -- Where an AI player may go from a town, with the levels of the outpost teleports
 local destinations =
@@ -162,10 +167,33 @@ local function go(aiPlayer, zoneId)
     end
 end
 
+local function back(aiPlayer, x, y, z)
+    local now = GetSystemTime()
+
+    if
+        aiPlayer:isDead() or
+        aiPlayer:inMogHouse() or
+        aiPlayer:isInEvent() or
+        aiPlayer:getBattlefield() or
+        aiPlayer:getLocalVar(backVar) > now
+    then
+        return
+    end
+
+    aiPlayer:setLocalVar(backVar, now + backSeconds)
+    aiPlayer:setPos(x, y, z, aiPlayer:getRotPos())
+end
+
 commandObj.onTrigger = function(player, text)
     local zoneId = text and tonumber(text:match('^go (%d+)$'))
     if zoneId and isAI(player) then
         go(player, zoneId)
+        return
+    end
+
+    local x, y, z = (text or ''):match('^back (%-?[%d.]+) (%-?[%d.]+) (%-?[%d.]+)$')
+    if x and isAI(player) then
+        back(player, tonumber(x), tonumber(y), tonumber(z))
         return
     end
 

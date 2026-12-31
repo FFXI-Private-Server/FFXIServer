@@ -39,3 +39,37 @@ describe('!ai go', function()
         assert(not goes('[AI]Koko', 75, xi.zone.SOUTHERN_SAN_DORIA, xi.zone.LOWER_JEUNO), 'not a destination')
     end)
 end)
+
+describe('!ai back', function()
+    local command = require('scripts/commands/ai')
+
+    local function where(name, text, times)
+        local vars, moves = {}, {}
+        local who =
+        {
+            getName       = function() return name end,
+            isDead        = function() return false end,
+            inMogHouse    = function() return false end,
+            isInEvent     = function() return false end,
+            getBattlefield = function() return nil end,
+            getRotPos     = function() return 0 end,
+            getLocalVar   = function(_, var) return vars[var] or 0 end,
+            setLocalVar   = function(_, var, value) vars[var] = value end,
+            printToPlayer = function() end,
+            setPos        = function(_, x, y, z) table.insert(moves, { x, y, z }) end,
+        }
+        for _ = 1, times or 1 do
+            command.onTrigger(who, text)
+        end
+        return moves
+    end
+
+    it('moves a stuck AI player within its zone, once in a while', function()
+        local moves = where('[AI]Otto', 'back -12.5 3.0 400.1', 3)
+        assert(#moves == 1 and moves[1][1] == -12.5 and moves[1][2] == 3 and moves[1][3] == 400.1)
+    end)
+
+    it('never moves people', function()
+        assert(#where('Otto', 'back -12.5 3.0 400.1') == 0)
+    end)
+end)
