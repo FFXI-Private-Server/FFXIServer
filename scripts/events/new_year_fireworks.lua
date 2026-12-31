@@ -13,9 +13,9 @@ fireworks.isOn      = fireworks.isOn or false
 
 local look = '0x0000470100000000000000000000000000000000' -- Model 327
 
--- The fireworks burst 150 yalms over the launcher and 40 to 65 to its side, so it stands deep under the ground
--- to have them above the roofs. After a change here, what stands is taken away and placed again.
-local depth = 90
+-- The fireworks burst 150 yalms over the launcher and 40 to 65 to its side, so it stands under the ground
+-- to have them high above the roofs. After a change here, what stands is taken away and placed again.
+local depth = 40
 
 -- { x, y, z } of the ground
 fireworks.places =

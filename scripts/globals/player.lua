@@ -1,6 +1,7 @@
 require('scripts/globals/abyssea')
 require('scripts/globals/all_maps')
 require('scripts/globals/gear_sets')
+require('scripts/globals/new_year_gift')
 require('scripts/globals/power_level')
 require('scripts/globals/quests')
 require('scripts/globals/teleports')
@@ -269,6 +270,9 @@ xi.player.onGameIn = function(player, firstLogin, zoning)
 
     -- And every map
     xi.allMaps.onGameIn(player)
+
+    -- A gift on December 31 and January 1
+    xi.newYearGift.onGameIn(player)
 
     -- The AI players are no new adventurers: no question mark at their name
     if
