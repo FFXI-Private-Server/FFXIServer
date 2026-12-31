@@ -100,7 +100,8 @@ void view_session::read_func()
     {
         session.view_session = std::make_shared<view_session>(std::forward<asio::ssl::stream<asio::ip::tcp::socket>>(socket_), dealerChannel_);
     }
-    session.view_session->sessionHash = sessionHash;
+    session.view_session->sessionHash   = sessionHash;
+    session.view_session->playerAddress = playerAddress;
 
     session.keyRequest = code;
     if (stepsKeyOnRequest(code))

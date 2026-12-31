@@ -28,6 +28,10 @@ xi.settings.login =
     -- Logging of user IP address to database (true/false)
     LOG_USER_IP = false,
 
+    -- Address of a proxy that says whose connection it passes on (PROXY protocol, version 1), so that the player's
+    -- address is logged and not the proxy's. Empty for none.
+    TRUSTED_PROXY = '',
+
     -- Allow account creation via the loader (true/false)
     ACCOUNT_CREATION = true,
 

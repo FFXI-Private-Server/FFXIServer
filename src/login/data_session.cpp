@@ -86,8 +86,9 @@ void data_session::read_func()
     session_t& session = loginHelpers::get_authenticated_session(ipAddress, sessionHash);
     if (!session.data_session)
     {
-        session.data_session              = std::make_shared<data_session>(std::forward<asio::ssl::stream<asio::ip::tcp::socket>>(socket_), dealerChannel_);
-        session.data_session->sessionHash = sessionHash;
+        session.data_session                = std::make_shared<data_session>(std::forward<asio::ssl::stream<asio::ip::tcp::socket>>(socket_), dealerChannel_);
+        session.data_session->sessionHash   = sessionHash;
+        session.data_session->playerAddress = playerAddress;
     }
 
     const auto code = ref<uint8>(buffer_.data(), 0);
@@ -604,13 +605,13 @@ void data_session::read_func()
                                       timeAndDate,
                                       session.accountID,
                                       charid,
-                                      ip2str(accountIP)))
+                                      playerAddress))
                 {
                     ShowError("data_session: Could not write info to account_ip_record.");
                 }
             }
 
-            ShowInfo(fmt::format("data_session: client {} finished work with lobbyview", ip2str(accountIP)));
+            ShowInfo(fmt::format("data_session: client {} finished work with lobbyview", playerAddress));
         }
         break;
         case 0xFE: // 254

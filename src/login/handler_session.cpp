@@ -21,6 +21,35 @@
 
 #include "handler_session.h"
 
+#include "common/settings.h"
+
+namespace
+{
+
+// The longest line of the PROXY protocol, version 1
+constexpr std::size_t kMaxProxyLine = 107;
+
+// "PROXY TCP4 <player> <server> <port> <port>": the player's address, empty if there is none
+auto addressFromProxyLine(const std::string& line) -> std::string
+{
+    std::istringstream words(line);
+    std::string        name;
+    std::string        family;
+    std::string        address;
+    words >> name >> family >> address;
+
+    asio::error_code ec     = {};
+    const auto       parsed = asio::ip::make_address(address, ec);
+    if (name != "PROXY" || (family != "TCP4" && family != "TCP6") || ec)
+    {
+        return {};
+    }
+
+    return parsed.to_string();
+}
+
+} // namespace
+
 handler_session::handler_session(asio::ssl::stream<asio::ip::tcp::socket> socket)
 : socket_(std::move(socket))
 {
@@ -33,6 +62,8 @@ handler_session::handler_session(asio::ssl::stream<asio::ip::tcp::socket> socket
         ipAddress = "error";
         socket_.lowest_layer().close();
     }
+
+    playerAddress = ipAddress;
 }
 
 void handler_session::start()
@@ -51,28 +82,93 @@ void handler_session::start()
         socket_.lowest_layer().set_option(asio::detail::socket_option::integer<IPPROTO_TCP, TCP_KEEPIDLE>(60)); // secs before keepalive probes
 #endif
 
-        socket_.async_handshake(
-            asio::ssl::stream_base::server,
+        // Only the proxy in the settings is believed, anyone could send such a line.
+        if (ipAddress != settings::get<std::string>("login.TRUSTED_PROXY"))
+        {
+            handshake();
+            return;
+        }
+
+        // The line is optional: a TLS handshake never starts with a P.
+        socket_.next_layer().async_wait(
+            asio::ip::tcp::socket::wait_read,
             [this, self = shared_from_this()](std::error_code ec)
             {
+                char first = 0;
                 if (!ec)
                 {
-                    do_read();
-                    return;
+                    socket_.next_layer().receive(asio::buffer(&first, 1), asio::socket_base::message_peek, ec);
                 }
 
-                const auto errStr = fmt::format("Error from {}: (EC: {}), {}", ipAddress, ec.value(), ec.message());
-                ShowWarning(errStr);
-                ShowWarning("Failed to handshake!");
-                if (errStr.contains("wrong version number (SSL routines)"))
+                if (ec)
                 {
-                    ShowWarning("This is likely due to the client using an outdated/incompatible version of xiloader.");
-                    ShowWarning("Please make sure you're using the latest release: https://github.com/LandSandBoat/xiloader/releases");
+                    socket_.lowest_layer().close();
                 }
-
-                socket_.lowest_layer().close();
+                else if (first == 'P')
+                {
+                    readProxyLine();
+                }
+                else
+                {
+                    handshake();
+                }
             });
     }
+}
+
+void handler_session::readProxyLine()
+{
+    // Byte by byte: what follows the line belongs to the handshake.
+    asio::async_read(
+        socket_.next_layer(),
+        asio::buffer(&proxyByte_, 1),
+        [this, self = shared_from_this()](std::error_code ec, std::size_t)
+        {
+            if (ec || proxyLine_.size() >= kMaxProxyLine)
+            {
+                socket_.lowest_layer().close();
+                return;
+            }
+
+            if (proxyByte_ != '\n')
+            {
+                proxyLine_ += proxyByte_;
+                readProxyLine();
+                return;
+            }
+
+            if (const auto address = addressFromProxyLine(proxyLine_); !address.empty())
+            {
+                playerAddress = address;
+            }
+
+            handshake();
+        });
+}
+
+void handler_session::handshake()
+{
+    socket_.async_handshake(
+        asio::ssl::stream_base::server,
+        [this, self = shared_from_this()](std::error_code ec)
+        {
+            if (!ec)
+            {
+                do_read();
+                return;
+            }
+
+            const auto errStr = fmt::format("Error from {}: (EC: {}), {}", playerAddress, ec.value(), ec.message());
+            ShowWarning(errStr);
+            ShowWarning("Failed to handshake!");
+            if (errStr.contains("wrong version number (SSL routines)"))
+            {
+                ShowWarning("This is likely due to the client using an outdated/incompatible version of xiloader.");
+                ShowWarning("Please make sure you're using the latest release: https://github.com/LandSandBoat/xiloader/releases");
+            }
+
+            socket_.lowest_layer().close();
+        });
 }
 
 void handler_session::do_read()

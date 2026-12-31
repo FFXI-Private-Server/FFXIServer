@@ -124,13 +124,13 @@ void auth_session::read_func()
     // data checks
     if (loginHelpers::isStringMalformed(username, 16))
     {
-        ShowWarningFmt("login_parse: malformed username from {}", ipAddress);
+        ShowWarningFmt("login_parse: malformed username from {}", playerAddress);
         return;
     }
 
     if (loginHelpers::isStringMalformed(password, 32))
     {
-        ShowWarningFmt("login_parse: malformed password from {}", ipAddress);
+        ShowWarningFmt("login_parse: malformed password from {}", playerAddress);
         return;
     }
 
@@ -145,7 +145,7 @@ void auth_session::read_func()
         {
             DebugSockets(fmt::format("LOGIN_ATTEMPT from {}", ipAddress));
 
-            if (loginHelpers::isLoginLockedOut(ipAddress))
+            if (loginHelpers::isLoginLockedOut(playerAddress))
             {
                 sendLoginResult(login_result::LOGIN_ERROR);
                 return;
@@ -155,7 +155,7 @@ void auth_session::read_func()
             auto accountInfo = validatePassword(username, password);
             if (!accountInfo)
             {
-                loginHelpers::recordLoginFailure(ipAddress);
+                loginHelpers::recordLoginFailure(playerAddress);
                 sendLoginResult(login_result::LOGIN_ERROR);
                 return;
             }
@@ -311,7 +311,7 @@ void auth_session::read_func()
 
             sendJsonAsBuffer(loginSuccessReply);
 
-            loginHelpers::clearLoginFailures(ipAddress);
+            loginHelpers::clearLoginFailures(playerAddress);
 
             auto& session          = loginHelpers::get_authenticated_session(ipAddress, std::string(reinterpret_cast<const char*>(hash), sizeof(hash)));
             session.accountID      = accountID;

@@ -51,9 +51,17 @@ public:
     virtual void write_func() = 0;
 
     std::string ipAddress;   // Store IP address in class -- once the file handle is invalid this can no longer be obtained from socket_
+    std::string playerAddress; // The player's own address: the same, except where a trusted proxy (the browser client's) says whose connection it is
     std::string sessionHash; // Store session hash here additionally to clean up sockets easier
 
     asio::ssl::stream<asio::ip::tcp::socket> socket_;
 
     std::array<uint8, 4096> buffer_ = {};
+
+private:
+    void handshake();
+    void readProxyLine();
+
+    std::string proxyLine_;
+    char        proxyByte_ = 0;
 };
