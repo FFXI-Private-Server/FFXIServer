@@ -27,6 +27,21 @@ describe('EXP loss on death', function()
         die()
 
         assert(player:getCharVar('expLost') > 0, 'a normal death should cost EXP')
+        assert(player:getCharVar('[Deaths]ExpLost') == player:getCharVar('expLost'), 'the total should count it')
+    end)
+
+    it('a death without enough EXP in hand costs a level, and the total counts it', function()
+        local job = player:getMainJob()
+
+        player:delExp(20000) -- More than is in hand: a level lower, with nothing in hand
+        local level = player:getJobLevel(job)
+        assert(player:getCharVar('[Deaths]LevelsLost') == 0, 'only deaths should be counted')
+
+        die()
+
+        assert(player:getJobLevel(job) == level - 1, 'the death should cost a level')
+        assert(player:getCharVar('[Deaths]LevelsLost') == 1, 'the lost level should be counted')
+        assert(player:getCharVar('[Deaths]ExpLost') == player:getCharVar('expLost'), 'all of the EXP should be counted')
     end)
 
     it('a death while charmed is free', function()
@@ -46,5 +61,6 @@ describe('EXP loss on death', function()
         die({ expLoss = false })
 
         assert(player:getCharVar('expLost') == 0, 'a death with expLoss = false should not cost EXP')
+        assert(player:getCharVar('[Deaths]ExpLost') == 0, 'and nothing should be added to the total')
     end)
 end)

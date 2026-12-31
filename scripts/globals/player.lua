@@ -287,7 +287,12 @@ xi.player.onGameIn = function(player, firstLogin, zoning)
     player:setLocalVar('gameLogin', 0)
 end
 
+-- What deaths took from a character in all, for its page on the website. Experience a Raise gives back still counts.
 xi.player.onPlayerDeath = function(player)
+    local lost = player:getCharVar('expLost') -- Set just before, back to 0 with a Raise or at the home point.
+    if lost > 0 then
+        player:incrementCharVar('[Deaths]ExpLost', lost)
+    end
 end
 
 xi.player.onPlayerLevelUp = function(player)
@@ -295,6 +300,9 @@ xi.player.onPlayerLevelUp = function(player)
 end
 
 xi.player.onPlayerLevelDown = function(player)
+    if player:isDead() then
+        player:incrementCharVar('[Deaths]LevelsLost', 1)
+    end
 end
 
 xi.player.onPlayerMount = function(player)
