@@ -92,6 +92,7 @@ struct SearchEntity
     bool        disconnecting  = false;
     bool        muted          = false;
     uint8       unityLeader    = 0;
+    bool        aiPlayer       = false;
 };
 
 /************************************************************************

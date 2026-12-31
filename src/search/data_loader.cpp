@@ -396,7 +396,8 @@ auto CDataLoader::GetPlayersList(SearchRequest sr, int* count) const -> std::vec
     constexpr auto everyone = db::Query(
         "SELECT charid, partyid, charname, pos_zone, pos_prevzone, nation, rank_sandoria, rank_bastok, unity_leader, "
         "rank_windurst, race, mjob, sjob, mlvl, slvl, languages, settings, seacom_type, disconnecting, gmHiddenEnabled, muted, "
-        "linkshellid1, linkshellid2 "
+        "linkshellid1, linkshellid2, "
+        "EXISTS (SELECT 1 FROM char_vars WHERE char_vars.charid = chars.charid AND varname = 'AIPlayer') AS ai_player "
         "FROM accounts_sessions "
         "LEFT JOIN accounts_parties USING (charid) "
         "LEFT JOIN chars USING (charid) "
@@ -411,7 +412,8 @@ auto CDataLoader::GetPlayersList(SearchRequest sr, int* count) const -> std::vec
     constexpr auto byIds = db::Query(
         "SELECT charid, partyid, charname, pos_zone, pos_prevzone, nation, rank_sandoria, rank_bastok, unity_leader, "
         "rank_windurst, race, mjob, sjob, mlvl, slvl, languages, settings, seacom_type, disconnecting, gmHiddenEnabled, muted, "
-        "linkshellid1, linkshellid2 "
+        "linkshellid1, linkshellid2, "
+        "EXISTS (SELECT 1 FROM char_vars WHERE char_vars.charid = chars.charid AND varname = 'AIPlayer') AS ai_player "
         "FROM JSON_TABLE(?, '$[*]' COLUMNS (charid INT UNSIGNED PATH '$')) AS ids "
         "JOIN accounts_sessions USING (charid) "
         "LEFT JOIN accounts_parties USING (charid) "
@@ -484,6 +486,7 @@ auto CDataLoader::GetPlayersList(SearchRequest sr, int* count) const -> std::vec
             player.gmHidden      = rset->get<bool>("gmHiddenEnabled");
             player.muted         = rset->get<bool>("muted");
             player.unityLeader   = rset->get<uint8>("unity_leader");
+            player.aiPlayer      = rset->get<bool>("ai_player");
             const auto partyid   = rset->getOrDefault<uint32>("partyid", 0);
 
             if (player.mentor)
@@ -719,6 +722,12 @@ auto CDataLoader::GetPlayersList(SearchRequest sr, int* count) const -> std::vec
 
                                      return false;
                                  });
+
+        // People come first, whatever the order: only the first of the results are sent.
+        std::ranges::stable_partition(PlayersList, [](const SearchEntity& entry)
+                                      {
+                                          return !entry.aiPlayer;
+                                      });
 
         const auto totalResults = PlayersList.size(); // gives ALL matching criteria (total)
         if (totalResults > 0)
