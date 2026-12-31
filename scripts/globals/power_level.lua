@@ -95,6 +95,7 @@ local cures =
     [xi.magic.spell.CURE_II ] = { [xi.job.WHM] = 11, [xi.job.RDM] = 14 },
     [xi.magic.spell.CURE_III] = { [xi.job.WHM] = 21, [xi.job.RDM] = 26 },
     [xi.magic.spell.POISONA ] = { [xi.job.WHM] = 6 },
+    [xi.magic.spell.RAISE   ] = { [xi.job.WHM] = 25, [xi.job.RDM] = 38 },
 }
 
 -- They hardly ever find these scrolls, and people in their party die without them.
