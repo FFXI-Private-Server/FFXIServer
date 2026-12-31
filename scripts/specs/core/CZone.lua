@@ -142,6 +142,7 @@ end
 ---@field entityFlags? integer           # Entity flags bitmask. Default: Uses the template
 ---@field namevis? integer               # (NPC) Name visibility flags. Default: 0
 ---@field widescan? integer              # (NPC) Widescan visibility. Default: 1
+---@field ignoreGround? boolean          # Stay at the height given instead of standing on the floor. Default: false
 ---@field onTrigger? function            # (NPC) onTrigger Function for Player Interaction
 ---@field mixins? table                  # (MOB) Table of mixins to apply.
 ---@field minLevel? integer              # (MOB) Minimum level override. Default: Uses the template

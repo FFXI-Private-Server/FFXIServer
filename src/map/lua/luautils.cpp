@@ -6371,6 +6371,12 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
     PEntity->loc.p.z        = table.get_or<float>("z", 0.01);
     PEntity->loc.p.moving   = 0;
 
+    // GroundFlag of the entity update: the client leaves it at the height given instead of standing it on the floor.
+    if (table.get_or("ignoreGround", false))
+    {
+        PEntity->loc.p.moving = 0x8000;
+    }
+
     auto name = table.get_or<std::string>("name", "");
     if (name.empty())
     {
