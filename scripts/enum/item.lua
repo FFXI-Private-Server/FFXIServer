@@ -12212,6 +12212,7 @@ xi.item =
     THURANDAUT_RING                     = 27589,
     SHNEDDICK_RING                      = 27590,
     ORVAIL_RING                         = 27591,
+    NEW_YEARS_RING                      = 27593, -- The unused Jubilee Ring, see scripts/globals/new_year_ring.lua
     ANNEALED_MANTLE                     = 27594,
     GROUNDED_MANTLE_P1                  = 27602,
     PENETRATING_CAPE                    = 27605,
