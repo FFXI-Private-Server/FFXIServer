@@ -1,3 +1,4 @@
+require('scripts/globals/ai_fireworks')
 require('scripts/globals/abyssea')
 require('scripts/globals/all_maps')
 require('scripts/globals/gear_sets')
@@ -283,6 +284,7 @@ xi.player.onGameIn = function(player, firstLogin, zoning)
     end
 
     xi.powerLevel.learnCures(player)
+    xi.aiFireworks.onGameIn(player)
 
     -- Enforce that gameLogin is always set to 0 once this method exits
     -- This assists with ensuring Abyssea visitant status is handled properly on logins
