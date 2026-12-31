@@ -1,15 +1,13 @@
 describe('New Year\'s Ring', function()
     local ring = xi.newYearRing
-    local year = xi.newYearGift.year
+    local isOpen = ring.isOpen
 
     ---@type CClientEntityPair
     local player
 
     local function season(isOn)
-        xi.newYearGift.year = function()
-            if isOn then
-                return 2027
-            end
+        ring.isOpen = function()
+            return isOn
         end
 
         xi.server.onTimeServerTick()
@@ -24,11 +22,21 @@ describe('New Year\'s Ring', function()
 
     after_each(function()
         season(false)
-        xi.newYearGift.year = year
+        ring.isOpen = isOpen
+    end)
+
+    it('has its season from December 31 to January 5', function()
+        local function on(month, day)
+            return ring.isSeason(os.time({ year = 2027, month = month, day = day, hour = 12 }))
+        end
+
+        assert(on(12, 31) and on(1, 1) and on(1, 5), 'Off in the season')
+        assert(not on(12, 30) and not on(1, 6), 'On outside of it')
     end)
 
     it('comes from the moogle, once', function()
-        local moogle = GetNPCByID(ring.moogles[xi.zone.PORT_WINDURST])
+        assert(ring.places[3].zone == xi.zone.PORT_WINDURST)
+        local moogle = GetNPCByID(ring.moogles[3])
         assert(moogle and moogle:getStatus() == xi.status.NORMAL, 'No moogle')
 
         player.entities:gotoAndTrigger('DE_New_Year_Moogle')
@@ -41,7 +49,7 @@ describe('New Year\'s Ring', function()
         assert(moogle:getStatus() == xi.status.DISAPPEAR, 'The moogle stays after New Year')
     end)
 
-    it('doubles experience only when worn, on the two days', function()
+    it('doubles experience only when worn, in the season', function()
         assert(ring.multiplier(player) == 1, 'Works without the ring')
 
         player:addItem(xi.item.NEW_YEARS_RING)
