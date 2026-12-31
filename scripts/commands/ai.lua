@@ -3,6 +3,9 @@
 -- desc: For every player. Brings the AI players in this zone to you.
 --       It never moves people, and leaves AI players alone who are in someone else's party.
 -- Only AI players move, people never do.
+-- func: ai bind / ai unbind
+-- desc: For every player. The white mages, black mages and summoners among the AI players in your party
+--       stay exactly where they stand, and go on casting from there, until you say unbind.
 -- func: ai go <zone number>
 -- desc: Only for AI players, from level 10. Takes them from a town to an outpost, Selbina or Mhaura.
 -- func: ai back <x> <y> <z>
@@ -46,6 +49,8 @@ local destinations =
     [xi.zone.SELBINA]                = { level = 10, pos = { 36, -11, 35, 0, xi.zone.SELBINA } },
     [xi.zone.MHAURA]                 = { level = 10, pos = { -13, -15, 87, 0, xi.zone.MHAURA } },
 }
+
+local bound = set{ xi.job.WHM, xi.job.BLM, xi.job.SMN }
 
 local towns = set{
     xi.zone.SOUTHERN_SAN_DORIA, xi.zone.NORTHERN_SAN_DORIA, xi.zone.PORT_SAN_DORIA,
@@ -143,6 +148,31 @@ local function bring(player)
     end
 end
 
+-- Their program reads this line. It lets them go by itself when the player leaves the party or the zone.
+local function bind(player, on)
+    local names = {}
+
+    for _, member in pairs(player:getParty()) do
+        if
+            member:isPC() and
+            isAI(member) and
+            member:getZoneID() == player:getZoneID() and
+            (not on or bound[member:getMainJob()])
+        then
+            tell(member, string.format('[AI] %s %u', on and 'bind' or 'unbind', player:getID()))
+            table.insert(names, member:getName())
+        end
+    end
+
+    if #names == 0 then
+        tell(player, on and 'There is no AI white mage, black mage or summoner here in your party.' or 'There are no AI players here in your party.')
+    elseif on then
+        tell(player, string.format('%s: staying right there. !ai unbind lets them move again.', table.concat(names, ', ')))
+    else
+        tell(player, 'Your AI players move freely again.')
+    end
+end
+
 local function go(aiPlayer, zoneId)
     local place = destinations[zoneId]
     -- Level sync lowers the level only for the fight
@@ -197,10 +227,14 @@ commandObj.onTrigger = function(player, text)
         return
     end
 
-    if text and text:lower():match('^%s*(%a*)') == 'bring' then
+    local word = text and text:lower():match('^%s*(%a*)')
+    if word == 'bring' then
         bring(player)
+    elseif word == 'bind' or word == 'unbind' then
+        bind(player, word == 'bind')
     else
         tell(player, '!ai bring - brings the AI players in this zone to you.')
+        tell(player, '!ai bind - your party\'s AI white mages, black mages and summoners stay where they stand. !ai unbind ends it.')
     end
 end
 

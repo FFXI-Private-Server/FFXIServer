@@ -73,3 +73,38 @@ describe('!ai back', function()
         assert(#where('Otto', 'back -12.5 3.0 400.1') == 0)
     end)
 end)
+
+describe('!ai bind', function()
+    local command = require('scripts/commands/ai')
+
+    local function member(id, name, job, zone, isPC)
+        local heard = {}
+        return heard,
+        {
+            getID         = function() return id end,
+            getName       = function() return name end,
+            getMainJob    = function() return job end,
+            getZoneID     = function() return zone or xi.zone.VALKURM_DUNES end,
+            isPC          = function() return isPC ~= false end,
+            printToPlayer = function(_, message) table.insert(heard, message) end,
+        }
+    end
+
+    it('holds the mages of your own party, and nobody else', function()
+        local told, player   = member(7, 'Otto', xi.job.WHM)
+        local healer, white  = member(8, '[AI]Popo', xi.job.WHM)
+        local nuker, black   = member(9, '[AI]Koko', xi.job.BLM)
+        local tank, warrior  = member(10, '[AI]Dric', xi.job.WAR)
+        local far, away      = member(11, '[AI]Sha', xi.job.WHM, xi.zone.SELBINA)
+        local friend, person = member(12, 'Hilda', xi.job.BLM)
+        player.getParty      = function() return { player, white, black, warrior, away, person } end
+
+        command.onTrigger(player, 'bind')
+        assert(healer[1] == '[AI] bind 7' and nuker[1] == '[AI] bind 7', 'not told')
+        assert(#tank == 0 and #far == 0 and #friend == 0, 'told someone else')
+        assert(told[1]:find('Popo') and told[1]:find('Koko'), told[1])
+
+        command.onTrigger(player, 'UNBIND')
+        assert(healer[2] == '[AI] unbind 7' and tank[1] == '[AI] unbind 7' and #friend == 0, 'not let go')
+    end)
+end)
