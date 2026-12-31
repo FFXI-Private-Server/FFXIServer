@@ -4,7 +4,9 @@ describe('!help', function()
     it('knows every command for everybody, and no other', function()
         local listed = {}
         for _, command in ipairs(help.commands) do
-            listed[command.name] = true
+            if command.name then
+                listed[command.name] = true
+            end
         end
 
         local files = assert(io.popen('ls scripts/commands/*.lua'))
@@ -32,6 +34,8 @@ describe('!help', function()
         help.onTrigger(player)
         help.onTrigger(xi.test.world:spawnPlayer())
         assert(#lines >= 7, 'too few lines')
+        local all = table.concat(lines, '\n')
+        assert(all:find('AI players %-%-.*!pl.*!ai bring.*!ai bind.*!ai unbind.*Server %-%-'), 'the AI commands are not together')
         for _, line in ipairs(lines) do
             assert(#line <= 120, 'too long: ' .. line)
         end

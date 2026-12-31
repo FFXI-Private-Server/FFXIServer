@@ -16,25 +16,32 @@ local function trustsOn()
     return xi.settings.main.ENABLE_TRUST_CASTING == 1 and xi.settings.main.ENABLE_TRUST_CUSTOM_ENGAGEMENT == 1
 end
 
+-- One heading after another, so that the AI players have a place of their own
 local commands =
 {
-    { name = 'help',        text = '!help - shows this list.' },
-    { name = 'pl',          text = '!pl - below level 10, outside cities: a level 50 white mage comes and heals you. !pl off sends it away.' },
+    { heading = '-- Your character --' },
     { name = 'signet',      text = '!signet - gives you your nation\'s signet, anywhere. It lasts as long as one from a city guard.' },
-    { name = 'ai',          text = '!ai bring - brings the AI players in this zone to you.' },
     { name = 'linkpearl',   text = '!linkpearl or !linkshell - a new FFXI-Online-Chat linkpearl, if you lost yours.' },
     { name = 'linkshell' }, -- in the line above
     { name = 'hardcore',    text = '!hardcore - what hardcore mode is doing for you, and how to turn it on. Once started, it stays on for good.' },
     { name = 'trustengage', text = '!trustengage - when your trusts start to fight.', shown = trustsOn },
+
+    { heading = '-- AI players --' },
+    { name = 'pl',          text = '!pl - below level 10, outside cities: a level 50 white mage comes and heals you. !pl off sends it away.' },
+    { name = 'ai',          text = '!ai bring - brings the AI players in this zone to you.' },
+    { name = 'ai',          text = '!ai bind - your party\'s AI white mages, black mages and summoners stay where they stand and keep casting.' },
+    { name = 'ai',          text = '!ai unbind - lets them move again.' },
+
+    { heading = '-- Server --' },
+    { name = 'help',        text = '!help - shows this list.' },
     { name = 'build',       text = '!build - the version of the server.' },
 }
 
 commandObj.onTrigger = function(player)
-    player:printToPlayer('Commands you can use:', xi.msg.channel.SYSTEM_3, '')
-
     for _, command in ipairs(commands) do
-        if command.text and (not command.shown or command.shown()) then
-            player:printToPlayer(command.text, xi.msg.channel.SYSTEM_3, '')
+        local line = command.heading or command.text
+        if line and (not command.shown or command.shown()) then
+            player:printToPlayer(line, xi.msg.channel.SYSTEM_3, '')
         end
     end
 end
