@@ -282,6 +282,8 @@ xi.player.onGameIn = function(player, firstLogin, zoning)
         player:setNewPlayer(false)
     end
 
+    xi.powerLevel.learnCures(player)
+
     -- Enforce that gameLogin is always set to 0 once this method exits
     -- This assists with ensuring Abyssea visitant status is handled properly on logins
     player:setLocalVar('gameLogin', 0)
@@ -297,6 +299,7 @@ end
 
 xi.player.onPlayerLevelUp = function(player)
     xi.powerLevel.onLevelUp(player)
+    xi.powerLevel.learnCures(player)
 end
 
 xi.player.onPlayerLevelDown = function(player)

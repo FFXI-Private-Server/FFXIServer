@@ -21,7 +21,7 @@ ring.places =
     { zone = xi.zone.PORT_BASTOK,        x =  153.084, y =   8.500, z =  -40.589, rotation = 128 },
     { zone = xi.zone.PORT_WINDURST,      x =  -64.640, y =  -4.055, z =  143.542, rotation =  64 },
     { zone = xi.zone.LOWER_JEUNO,        x =  -16.300, y =   0.000, z =   12.200, rotation =  64 },
-    { zone = xi.zone.SOUTHERN_SAN_DORIA, x =  109.380, y =  -1.000, z =  -47.590, rotation =  60 }, -- East Ronfaure
+    { zone = xi.zone.SOUTHERN_SAN_DORIA, x =  103.900, y =  -0.200, z =  -45.000, rotation =  40 }, -- East Ronfaure
     { zone = xi.zone.SOUTHERN_SAN_DORIA, x = -104.290, y =  -0.070, z =  -53.690, rotation = 123 }, -- West Ronfaure
     { zone = xi.zone.NORTHERN_SAN_DORIA, x = -243.040, y =   7.800, z =   49.840, rotation =  96 }, -- West Ronfaure
     { zone = xi.zone.NORTHERN_SAN_DORIA, x = -127.220, y =  11.800, z =  202.710, rotation =  65 }, -- Carpenters' Landing

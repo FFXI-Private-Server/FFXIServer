@@ -86,6 +86,33 @@ xi.powerLevel.onLevelUp = function(player)
 end
 
 -----------------------------------
+-- For all AI players who can heal
+-----------------------------------
+
+-- The level at which each job learns them
+local cures =
+{
+    [xi.magic.spell.CURE_II ] = { [xi.job.WHM] = 11, [xi.job.RDM] = 14 },
+    [xi.magic.spell.CURE_III] = { [xi.job.WHM] = 21, [xi.job.RDM] = 26 },
+}
+
+-- They hardly ever find these scrolls, and people in their party die without them.
+xi.powerLevel.learnCures = function(player)
+    if not isAI(player) then
+        return
+    end
+
+    local job   = player:getMainJob()
+    local level = player:getJobLevel(job)
+
+    for spell, levels in pairs(cures) do
+        if levels[job] and level >= levels[job] and not player:hasSpell(spell) then
+            player:addSpell(spell, { silentLog = true })
+        end
+    end
+end
+
+-----------------------------------
 -- For the healers
 -----------------------------------
 
