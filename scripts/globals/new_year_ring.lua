@@ -12,7 +12,7 @@ xi.newYearRing = xi.newYearRing or {}
 local ring = xi.newYearRing
 
 ring.moogles = ring.moogles or {} -- { [zone] = id }
-ring.isOn    = ring.isOn or false
+ring.isOn    = false -- Loading this file again moves the moogles to their places
 
 local npcName = 'New Year Moogle'
 
@@ -22,7 +22,7 @@ ring.places =
     [xi.zone.PORT_SAN_DORIA] = { x =  17.317, y = -4.000, z = -86.947, rotation = 192 },
     [xi.zone.PORT_BASTOK   ] = { x = 153.084, y =  8.500, z = -40.589, rotation = 128 },
     [xi.zone.PORT_WINDURST ] = { x = -64.640, y = -4.055, z = 143.542, rotation =  64 },
-    [xi.zone.LOWER_JEUNO   ] = { x = -15.852, y =  0.000, z =  15.200, rotation =  64 },
+    [xi.zone.LOWER_JEUNO   ] = { x = -16.300, y =  0.000, z =  12.200, rotation =  64 },
 }
 
 -- What experience is multiplied by.
@@ -80,6 +80,7 @@ ring.show = function(isOn)
 
             local npc = ring.moogles[zoneId] and GetNPCByID(ring.moogles[zoneId])
             if npc then
+                npc:setPos(place.x, place.y, place.z, place.rotation)
                 npc:setStatus(isOn and xi.status.NORMAL or xi.status.DISAPPEAR)
             end
         end
