@@ -33,6 +33,37 @@ describe('AI players\' fireworks', function()
         assert(player:getFreeSlotsCount() >= free - 1, 'more than one stack')
     end)
 
+    it('wait for room in a full bag', function()
+        player:changeContainerSize(xi.inv.INVENTORY, 30 - player:getContainerSize(xi.inv.INVENTORY))
+        player:addItem({ id = xi.item.ONION_SWORD, quantity = player:getFreeSlotsCount(), silent = true })
+
+        enter(xi.zone.EAST_RONFAURE)
+        assert(player:getItemCount(item) == 0, 'there was no room')
+
+        player:delItem(xi.item.ONION_SWORD, 1)
+        enter(xi.zone.WEST_RONFAURE)
+        assert(player:getItemCount(item) == 99, 'with room: ' .. player:getItemCount(item))
+    end)
+
+    it('take back a bigger bag without losing anything', function()
+        player:changeContainerSize(xi.inv.INVENTORY, 30 - player:getContainerSize(xi.inv.INVENTORY))
+        local swords = player:getFreeSlotsCount() + 1
+        player:changeContainerSize(xi.inv.INVENTORY, 5)
+        for _ = 1, swords do
+            player:addItem({ id = xi.item.ONION_SWORD, silent = true })
+        end
+
+        local has = player:getItemCount(xi.item.ONION_SWORD)
+        enter(xi.zone.EAST_RONFAURE)
+        assert(player:getItemCount(xi.item.ONION_SWORD) == has, 'a sword is gone')
+        assert(player:getContainerSize(xi.inv.INVENTORY) == 35, 'it shrank with something in it')
+
+        player:delItemAt(xi.item.ONION_SWORD, 1, xi.inv.INVENTORY, 31)
+        enter(xi.zone.WEST_RONFAURE)
+        assert(player:getContainerSize(xi.inv.INVENTORY) == 30, 'bag size: ' .. player:getContainerSize(xi.inv.INVENTORY))
+        assert(player:getItemCount(xi.item.ONION_SWORD) == has - 1, 'another sword is gone')
+    end)
+
     it('are not for people', function()
         player:setCharVar('AIPlayer', 0)
         enter(xi.zone.EAST_RONFAURE)

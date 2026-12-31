@@ -9,6 +9,8 @@ local fireworks = xi.aiFireworks
 fireworks.item  = xi.item.TWINKLE_SHOWER
 fireworks.count = 99
 
+fireworks.bagSize = 30
+
 fireworks.onGameIn = function(player)
     if player:getCharVar('AIPlayer') ~= 1 and player:getName():sub(1, 4) ~= '[AI]' then
         return
@@ -16,6 +18,20 @@ fireworks.onGameIn = function(player)
 
     -- When the bag has loaded
     player:timer(5000, function(playerArg)
+        -- For an hour on December 31, 2026 some got a bigger bag. Back to 30 as soon as nothing is in the extra slots.
+        local extra = playerArg:getContainerSize(xi.inv.INVENTORY) - fireworks.bagSize
+        if extra > 0 then
+            playerArg:delItem(fireworks.item, playerArg:getItemCount(fireworks.item))
+
+            for slot = fireworks.bagSize + 1, fireworks.bagSize + extra do
+                if playerArg:getStorageItem(xi.inv.INVENTORY, slot, 255) then
+                    return
+                end
+            end
+
+            playerArg:changeContainerSize(xi.inv.INVENTORY, -extra)
+        end
+
         local left = playerArg:getItemCount(fireworks.item)
 
         if left >= fireworks.count or (left == 0 and playerArg:getFreeSlotsCount() == 0) then
