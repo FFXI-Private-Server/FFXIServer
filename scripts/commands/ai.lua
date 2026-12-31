@@ -3,6 +3,8 @@
 -- desc: For every player. Brings the AI players in this zone to you.
 --       It never moves people, and leaves AI players alone who are in someone else's party.
 -- Only AI players move, people never do.
+-- func: ai go <zone number>
+-- desc: Only for AI players, from level 10. Takes them from a town to an outpost, Selbina or Mhaura.
 -----------------------------------
 ---@type TCommand
 local commandObj = {}
@@ -16,6 +18,37 @@ commandObj.cmdprops =
 local waitSeconds = 10
 local mostMoved   = 18 -- hundreds of them can be in a city
 local waitVar     = '[AI]BringAgain'
+
+-- Where an AI player may go from a town, with the levels of the outpost teleports
+local destinations =
+{
+    [xi.zone.WEST_RONFAURE]          = { level = 10, region = xi.region.RONFAURE },
+    [xi.zone.VALKURM_DUNES]          = { level = 10, region = xi.region.ZULKHEIM },
+    [xi.zone.NORTH_GUSTABERG]        = { level = 10, region = xi.region.GUSTABERG },
+    [xi.zone.WEST_SARUTABARUTA]      = { level = 10, region = xi.region.SARUTABARUTA },
+    [xi.zone.BUBURIMU_PENINSULA]     = { level = 10, region = xi.region.KOLSHUSHU },
+    [xi.zone.JUGNER_FOREST]          = { level = 15, region = xi.region.NORVALLEN },
+    [xi.zone.PASHHOW_MARSHLANDS]     = { level = 15, region = xi.region.DERFLAND },
+    [xi.zone.MERIPHATAUD_MOUNTAINS]  = { level = 15, region = xi.region.ARAGONEU },
+    [xi.zone.QUFIM_ISLAND]           = { level = 15, region = xi.region.QUFIM_ISLAND },
+    [xi.zone.THE_SANCTUARY_OF_ZITAH] = { level = 25, region = xi.region.LITELOR },
+    [xi.zone.YUHTUNGA_JUNGLE]        = { level = 25, region = xi.region.ELSHIMO_LOWLANDS },
+    [xi.zone.EASTERN_ALTEPA_DESERT]  = { level = 30, region = xi.region.KUZOTZ },
+    [xi.zone.BEAUCEDINE_GLACIER]     = { level = 35, region = xi.region.FAUREGANDI },
+    [xi.zone.YHOATOR_JUNGLE]         = { level = 35, region = xi.region.ELSHIMO_UPLANDS },
+    [xi.zone.XARCABARD]              = { level = 40, region = xi.region.VALDEAUNIA },
+    [xi.zone.CAPE_TERIGGAN]          = { level = 50, region = xi.region.VOLLBOW },
+    [xi.zone.SELBINA]                = { level = 10, pos = { 36, -11, 35, 0, xi.zone.SELBINA } },
+    [xi.zone.MHAURA]                 = { level = 10, pos = { -13, -15, 87, 0, xi.zone.MHAURA } },
+}
+
+local towns = set{
+    xi.zone.SOUTHERN_SAN_DORIA, xi.zone.NORTHERN_SAN_DORIA, xi.zone.PORT_SAN_DORIA,
+    xi.zone.BASTOK_MINES, xi.zone.BASTOK_MARKETS, xi.zone.PORT_BASTOK, xi.zone.METALWORKS,
+    xi.zone.WINDURST_WATERS, xi.zone.WINDURST_WALLS, xi.zone.PORT_WINDURST, xi.zone.WINDURST_WOODS,
+    xi.zone.RULUDE_GARDENS, xi.zone.UPPER_JEUNO, xi.zone.LOWER_JEUNO, xi.zone.PORT_JEUNO,
+    xi.zone.SELBINA, xi.zone.MHAURA,
+}
 
 local function tell(player, message)
     player:printToPlayer(message, xi.msg.channel.SYSTEM_3, '')
@@ -105,7 +138,37 @@ local function bring(player)
     end
 end
 
+local function go(aiPlayer, zoneId)
+    local place = destinations[zoneId]
+    -- Level sync lowers the level only for the fight
+    local level = math.max(aiPlayer:getMainLvl(), aiPlayer:getJobLevel(aiPlayer:getMainJob()))
+
+    if
+        not place or
+        level < place.level or
+        not towns[aiPlayer:getZoneID()] or
+        zoneId == aiPlayer:getZoneID() or
+        aiPlayer:isDead() or
+        aiPlayer:inMogHouse() or
+        aiPlayer:isInEvent()
+    then
+        return
+    end
+
+    if place.region then
+        xi.teleport.toOutpost(aiPlayer, place.region)
+    else
+        aiPlayer:setPos(unpack(place.pos))
+    end
+end
+
 commandObj.onTrigger = function(player, text)
+    local zoneId = text and tonumber(text:match('^go (%d+)$'))
+    if zoneId and isAI(player) then
+        go(player, zoneId)
+        return
+    end
+
     if text and text:lower():match('^%s*(%a*)') == 'bring' then
         bring(player)
     else
