@@ -54,7 +54,7 @@ local function give(player, except)
 end
 
 local function describe(hunt)
-    return string.format('%s in %s, level %d to %d', hunt[2], common.zoneName(GetZone(hunt[1]):getName()), hunt[3], hunt[4])
+    return string.format('%s in %s, level %d to %d', hunt[2], common.zoneNameById(hunt[1]), hunt[3], hunt[4])
 end
 
 xi.dailyHunt.hasToday = function(player)

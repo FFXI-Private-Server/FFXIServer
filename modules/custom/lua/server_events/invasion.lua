@@ -1,9 +1,10 @@
 -----------------------------------
 -- Weekend invasion: beastmen attack a starter zone every Saturday and Sunday at 2 PM and 8 PM,
--- server time. Three waves, then a boss, in 30 minutes. Anyone above level 20 is brought down to
--- 20 near the fighting, so new players can join in.
+-- server time, and on December 31 and January 1 for twice the points. Three waves, then a boss, in 30 minutes.
+-- Anyone above level 20 is brought down to 20 near the fighting, so new players can join in.
 --
 -- All of it is worked out from the clock. After a restart in the middle, the attack begins again.
+-- Each zone has a program of its own: only the one with the attacked zone does anything.
 -----------------------------------
 require('modules/module_utils')
 require('scripts/globals/server')
@@ -88,6 +89,10 @@ xi = xi or {}
 xi.invasion = xi.invasion or {}
 xi.invasion.current = nil
 
+local function isNewYear(date)
+    return (date.month == 12 and date.day == 31) or (date.month == 1 and date.day == 1)
+end
+
 -----------------------------------
 -- Times
 -----------------------------------
@@ -100,7 +105,9 @@ xi.invasion.nextStart = function(now)
         for _, hour in ipairs(hours) do
             local start = os.time({ year = date.year, month = date.month, day = date.day + dayOffset, hour = hour })
 
-            if days[os.date('*t', start).wday] and start + lastSeconds > now then
+            local onDay = os.date('*t', start)
+
+            if (days[onDay.wday] or isNewYear(onDay)) and start + lastSeconds > now then
                 return start
             end
         end
@@ -257,6 +264,7 @@ end
 local function finish(run, won)
     local zone  = GetZone(run.site.zone)
     local count = 0
+    local times = isNewYear(os.date('*t', run.start)) and 2 or 1
 
     xi.invasion.current = nil
     SetServerVariable(doneVar, run.start)
@@ -268,9 +276,9 @@ local function finish(run, won)
             if won then
                 player:incrementCharVar(winsVar, 1)
                 common.giveGil(player, gil)
-                common.givePoints(player, points)
+                common.givePoints(player, points * times)
             else
-                common.givePoints(player, losePoints)
+                common.givePoints(player, losePoints * times)
             end
         end
     end
@@ -322,7 +330,9 @@ xi.invasion.update = function(now)
         local start = xi.invasion.nextStart(now)
         local site  = xi.invasion.siteFor(start)
 
-        if now >= start then
+        if not GetZone(site.zone) then
+            return
+        elseif now >= start then
             if GetServerVariable(doneVar) ~= start then
                 xi.invasion.begin(site, start, start + lastSeconds)
             end
@@ -383,7 +393,9 @@ command.cmdprops =
 command.onTrigger = function(player, action, number)
     local site = sites[number or 1]
 
-    if action == 'start' and site and not xi.invasion.current then
+    if action == 'start' and site and not GetZone(site.zone) then
+        common.tell(player, 'Go to the zone of the attack first.')
+    elseif action == 'start' and site and not xi.invasion.current then
         local now = GetSystemTime()
         xi.invasion.begin(site, now, now + lastSeconds)
     elseif action == 'stop' and xi.invasion.current then

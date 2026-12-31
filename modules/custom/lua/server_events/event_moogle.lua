@@ -204,6 +204,8 @@ local function times(player)
 
     if xi.invasion.current then
         say(player, string.format('The %s are attacking right now, %s!', xi.invasion.current.site.army, xi.invasion.current.site.place))
+    elseif start <= now then
+        say(player, string.format('An invasion began %d minutes ago, %s!', math.floor((now - start) / 60), site.place))
     else
         local hours = math.floor((start - now) / 3600)
         local left  = hours >= 48 and string.format('%d days', math.floor(hours / 24)) or string.format('%d h %d min', hours, math.floor((start - now) % 3600 / 60))

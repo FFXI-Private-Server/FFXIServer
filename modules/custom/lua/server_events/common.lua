@@ -45,6 +45,31 @@ common.zoneName = function(zoneName)
     return name
 end
 
+-- 'SOUTHERN_SAN_DORIA' -> 'Southern San Doria'
+local function titleCase(name)
+    return (name:lower():gsub('_', ' '):gsub('(%a)(%w*)', function(first, rest)
+        local word = first .. rest
+        return (word == 'of' or word == 'the') and word or first:upper() .. rest
+    end))
+end
+
+-- The name of a zone that may belong to another program, which GetZone doesn't have.
+common.zoneNameById = function(zoneId)
+    for key, id in pairs(xi.zone) do
+        if id == zoneId then
+            local name = titleCase(key)
+
+            for _, entry in ipairs(apostrophes) do
+                name = name:gsub(titleCase(entry[1]), entry[2])
+            end
+
+            return (name:gsub('^the ', 'The '))
+        end
+    end
+
+    return 'an unknown place'
+end
+
 -- Tells everyone online. Any player will do as the sender, the name is not shown.
 common.announce = function(player, message)
     player:printToArea(message, xi.msg.channel.SYSTEM_3, xi.msg.area.SYSTEM, '', false)
