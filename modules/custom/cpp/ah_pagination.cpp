@@ -34,8 +34,7 @@ class AHPaginationModule : public CPPModule
             return;
         }
 
-        totalPages_ = originalAHListLimit == 0 ? 99 : (originalAHListLimit / 6U) + 1;
-        ShowInfo("[AH PAGES] AH_LIST_LIMIT is set to %i. Enabling pagination of %i pages with %i items per page.", originalAHListLimit, totalPages_, itemsPerPage_);
+        ShowInfo("[AH PAGES] AH_LIST_LIMIT is set to %i. Enabling pagination with %i items per page.", originalAHListLimit, itemsPerPage_);
     }
 
     auto OnIncomingPacket(MapSession* session, CCharEntity* PChar, CBasicPacket& packet) -> bool override
@@ -71,70 +70,44 @@ class AHPaginationModule : public CPPModule
         // This will get wiped on zoning
         auto currentAHPage = PChar->GetLocalVar("AH_PAGE");
 
-        // Will only show the first time you access the AH until you zone again.
-        // Since we do rollover of pages inline below.
-        // This is also good for performance to not hammer the db completely.
-        if (currentAHPage == 0) // Page "1"
+        // Get the current number of items the player has for sale
+        const auto ahListings = [&]() -> uint32
         {
-            // Get the current number of items the player has for sale
-            const auto ahListings = [&]() -> uint32
+            const auto rset = db::preparedStmt("SELECT COUNT(*) "
+                                               "FROM auction_house "
+                                               "WHERE seller = ? AND sale = 0",
+                                               PChar->id);
+            FOR_DB_SINGLE_RESULT(rset)
             {
-                const auto rset = db::preparedStmt("SELECT COUNT(*) "
-                                                   "FROM auction_house "
-                                                   "WHERE seller = ? AND sale = 0",
-                                                   PChar->id);
-                FOR_DB_SINGLE_RESULT(rset)
-                {
-                    return rset->get<uint32>(0);
-                }
+                return rset->get<uint32>(0);
+            }
 
-                return 0;
-            }();
-            PChar->pushPacket<GP_SERV_COMMAND_CHAT_STD>(PChar, MESSAGE_SYSTEM_3, fmt::format("You have {} items listed for sale.", ahListings));
+            return 0;
+        }();
+
+        // Past the last page comes the first one again
+        const uint32 pages = std::max<uint32>(1, (ahListings + itemsPerPage_ - 1) / itemsPerPage_);
+        if (currentAHPage >= pages)
+        {
+            currentAHPage = 0;
         }
 
-        PChar->SetLocalVar("AH_PAGE", (currentAHPage + 1) % totalPages_);
+        PChar->SetLocalVar("AH_PAGE", (currentAHPage + 1) % pages);
 
         PChar->m_ah_history.clear();
         PChar->m_AHHistoryTimestamp = curTick;
         PChar->pushPacket<GP_SERV_COMMAND_AUC>(typedPacket->Command);
 
-        // Not const, because we're possibly going to overwrite it later
-        auto rset = db::preparedStmt("SELECT itemid, price, stack "
-                                     "FROM auction_house "
-                                     "WHERE seller = ? and sale = 0 "
-                                     "ORDER BY id ASC "
-                                     "LIMIT ? OFFSET ?",
-                                     PChar->id,
-                                     static_cast<uint32>(itemsPerPage_),
-                                     static_cast<uint32>(currentAHPage * itemsPerPage_));
+        const auto rset = db::preparedStmt("SELECT itemid, price, stack "
+                                           "FROM auction_house "
+                                           "WHERE seller = ? and sale = 0 "
+                                           "ORDER BY id ASC "
+                                           "LIMIT ? OFFSET ?",
+                                           PChar->id,
+                                           static_cast<uint32>(itemsPerPage_),
+                                           static_cast<uint32>(currentAHPage * itemsPerPage_));
 
-        // If we get back 0 results, we're at the end of the list. We should redo the query and reset to page 1 (OFFSET 0)
-        if (rset && rset->rowsCount() == 0)
-        {
-            PChar->pushPacket<GP_SERV_COMMAND_CHAT_STD>(PChar, MESSAGE_SYSTEM_3, fmt::format("No results for page: {} of {}.", currentAHPage + 1, totalPages_));
-
-            // Reset to Page 1
-            // Overwrite the original rset here
-            rset = db::preparedStmt("SELECT itemid, price, stack "
-                                    "FROM auction_house "
-                                    "WHERE seller = ? and sale = 0 "
-                                    "ORDER BY id ASC "
-                                    "LIMIT ? OFFSET 0",
-                                    PChar->id,
-                                    static_cast<uint32>(itemsPerPage_));
-
-            // Show Page 1 this time
-            currentAHPage = 0;
-
-            // Prepare Page 2 for next load
-            PChar->SetLocalVar("AH_PAGE", currentAHPage + 1);
-        }
-
-        // TODO: Don't use totalPages_ here, use the actual number of pages of results.
-        // Current (10 items): Current page: 2 of 99. Showing 4 items.
-        // Desired (10 items): Current page: 2 of 2. Showing 4 items.
-        PChar->pushPacket<GP_SERV_COMMAND_CHAT_STD>(PChar, MESSAGE_SYSTEM_3, fmt::format("Current page: {} of {}. Showing {} items.", currentAHPage + 1, totalPages_, rset->rowsCount()));
+        PChar->pushPacket<GP_SERV_COMMAND_CHAT_STD>(PChar, MESSAGE_SYSTEM_3, fmt::format("You have {} items for sale. Page {} of {}.{}", ahListings, currentAHPage + 1, pages, pages > 1 ? " Choose Sales Status again for the next page." : ""));
 
         FOR_DB_MULTIPLE_RESULTS(rset)
         {
@@ -146,8 +119,8 @@ class AHPaginationModule : public CPPModule
             });
         }
 
-        const auto totalItemsOnAh = PChar->m_ah_history.size();
-        for (size_t slot = 0; slot < totalItemsOnAh; slot++)
+        // All the slots the client has: the ones without an item empty what an earlier page left there
+        for (size_t slot = 0; slot < clientSlots_; slot++)
         {
             PChar->pushPacket<GP_SERV_COMMAND_AUC>(GP_CLI_COMMAND_AUC_COMMAND::LotCancel, static_cast<uint8>(slot), PChar);
         }
@@ -157,7 +130,7 @@ class AHPaginationModule : public CPPModule
 
     // If this is set to 7, the client won't let you put up more than 7 items. So, 6.
     uint8 itemsPerPage_{ 6u };
-    uint8 totalPages_{ 1 };
+    uint8 clientSlots_{ 7u };
 };
 
 REGISTER_CPP_MODULE(AHPaginationModule);
