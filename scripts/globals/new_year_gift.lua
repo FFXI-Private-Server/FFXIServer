@@ -62,7 +62,7 @@ gift.onGameIn = function(player)
         playerArg:addGil(gift.gil)
         tell(playerArg, string.format('Happy New Year %d! Here are %d Twinkle Showers and 10,000 gil.', year, gift.count))
         tell(playerArg, 'Use the fireworks from your items, and watch the sky over the cities at night.')
-        tell(playerArg, 'The New Year Moogles in Port San d\'Oria, Port Bastok, Port Windurst and Lower Jeuno have a ring for you that doubles your experience.')
+        tell(playerArg, 'The New Year Moogles at the gates of San d\'Oria, Bastok, Windurst and Jeuno have a ring for you that doubles your experience.')
     end)
 end
 
