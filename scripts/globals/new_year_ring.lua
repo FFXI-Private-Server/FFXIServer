@@ -29,12 +29,12 @@ ring.places =
     { zone = xi.zone.BASTOK_MARKETS,     x = -357.900, y = -10.600, z = -182.690, rotation = 122 }, -- South Gustaberg
     { zone = xi.zone.PORT_BASTOK,        x =  134.030, y =   4.970, z =   -1.290, rotation =   4 }, -- North Gustaberg
     { zone = xi.zone.WINDURST_WATERS,    x =  -45.000, y =  -5.200, z =  238.910, rotation = 224 }, -- West Sarutabaruta
-    { zone = xi.zone.PORT_WINDURST,      x = -239.560, y =  -8.200, z =  194.500, rotation = 162 }, -- West Sarutabaruta
+    { zone = xi.zone.PORT_WINDURST,      x = -233.500, y =  -8.000, z =  202.200, rotation = 120 }, -- West Sarutabaruta
     { zone = xi.zone.WINDURST_WOODS,     x =  118.970, y =  -5.200, z =  -35.030, rotation =  32 }, -- East Sarutabaruta
     { zone = xi.zone.LOWER_JEUNO,        x = -117.040, y =  -0.090, z = -195.090, rotation = 104 }, -- Rolanberry Fields
     { zone = xi.zone.UPPER_JEUNO,        x = -104.260, y =  -0.200, z =  181.640, rotation = 190 }, -- Batallia Downs
     { zone = xi.zone.PORT_JEUNO,         x =   46.660, y =  -0.180, z =    6.150, rotation =  33 }, -- Sauromugue Champaign
-    { zone = xi.zone.PORT_JEUNO,         x = -165.750, y =  10.820, z =   97.460, rotation = 255 }, -- Qufim Island
+    { zone = xi.zone.PORT_JEUNO,         x = -160.000, y =  10.800, z =   94.500, rotation = 214 }, -- Qufim Island
 }
 
 ring.isSeason = function(time)
