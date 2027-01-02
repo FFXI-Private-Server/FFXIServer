@@ -892,6 +892,12 @@ void CZoneEntities::tapMobAggro(CCharEntity* PChar, CMobEntity* PCurrentMob)
         return;
     }
 
+    // Monsters leave a GM in god mode (the !godmode command) alone.
+    if (PChar->m_GMlevel > 0 && PChar->getCharVar("GodMode") > 0)
+    {
+        return;
+    }
+
     // checking monsters night/daytime sleep is already taken into account in the CurrentAction check, because monsters don't move in their sleep
     CMobController* PController = static_cast<CMobController*>(PCurrentMob->PAI->GetController());
 
@@ -977,7 +983,12 @@ void CZoneEntities::syncSpawnListWithGrid(CCharEntity*                     PChar
 
     // Add pass: in-range candidates from a 3x3 cell query, then any always-relevant entities the
     // range query can't reach (run through the same filter, so they're added only when appropriate).
-    spatialGrid_.forEachInRange(PChar->loc.p, ENTITY_RENDER_DISTANCE, tryAdd);
+    // Snapshot first: onAdd/onUpdate can aggro a mob that spawns others into the same cells.
+    spatialGrid_.collectInRange(PChar->loc.p, ENTITY_RENDER_DISTANCE, nearbyScratch_);
+    for (CBaseEntity* entity : nearbyScratch_)
+    {
+        tryAdd(entity);
+    }
 
     if (alwaysInclude != nullptr)
     {
@@ -1822,16 +1833,15 @@ auto CZoneEntities::mobAggroCheck(CMobEntity* PMob, timer::time_point tick) -> T
     };
 
     // Only visit mobs in the 3x3 cell block around PMob, instead of every mob in the zone.
-    spatialGrid_.forEachInRange(
-        PMob->loc.p,
-        ENTITY_RENDER_DISTANCE,
-        [&](CBaseEntity* entity)
+    // Snapshot first: engaging can spawn others into the same cells.
+    spatialGrid_.collectInRange(PMob->loc.p, ENTITY_RENDER_DISTANCE, nearbyScratch_);
+    for (CBaseEntity* entity : nearbyScratch_)
+    {
+        if (entity->objtype == TYPE_MOB)
         {
-            if (entity->objtype == TYPE_MOB)
-            {
-                checkCandidate(static_cast<CMobEntity*>(entity));
-            }
-        });
+            checkCandidate(static_cast<CMobEntity*>(entity));
+        }
+    }
 
     co_return;
 }

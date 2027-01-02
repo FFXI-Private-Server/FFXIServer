@@ -155,6 +155,7 @@ private:
 
     SpatialGrid               spatialGrid_;        // proximity grid; rebuilt every tick (always on)
     std::vector<uint32>       idsToRemoveScratch_; // reused scratch for grid spawn-list removals
+    std::vector<CBaseEntity*> nearbyScratch_;      // reused snapshot of a grid query whose callback may insert entities
     std::vector<CBaseEntity*> alwaysRelevantNpcs_; // NPCs flagged alwaysRelevant; collected each rebuild, spawned regardless of range
 
     std::vector<CBaseEntity*> tickEntityScratch_; // reusable snapshot of an entity list for a per-entity tick phase
