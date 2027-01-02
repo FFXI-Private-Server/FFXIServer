@@ -130,6 +130,11 @@ local homepointData =
     [121] = { group = 6, fee = 1, dest = {    73.59, -36.149,   38.87,   0, xi.zone.TAVNAZIAN_SAFEHOLD     } }, -- Tavnazian Safehold #3
 }
 
+-- { x, y, z, rot, zone } of a home point, nil if there is none with that number
+xi.homepoint.getDestination = function(index)
+    return homepointData[index] and homepointData[index].dest
+end
+
 local selection =
 {
     SET_HOMEPOINT = 1,

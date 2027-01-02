@@ -5,6 +5,9 @@
 -- which only the healers can. It moves the healer to the player, never the player. Every zone can be a process
 -- of its own, so the zones pass it on: healer's zone -> player's zone (where exactly?) -> healer's zone (go there).
 -- The healer stays out of the party. Inside, its level would take away the player's experience.
+--
+-- The healers also raise. When a player lies knocked out in a party with AI players and none of them can raise, one of these
+-- says "!pl raise". The healer then goes to the home point nearest to the player ("!pl home") and runs from there.
 -----------------------------------
 xi = xi or {}
 xi.powerLevel = xi.powerLevel or {}
@@ -13,8 +16,10 @@ local endLevel   = 10
 local wantedVar  = '[PL]Wanted'
 local healerVar  = '[PL]Healer'
 local againVar   = '[PL]Again'
+local raiseVar   = '[PL]Raise'
 local keepFor    = 24 * 60 * 60
 local againAfter = 15
+local raiseFor   = 10 * 60
 
 local function tell(player, message)
     player:printToPlayer(message, xi.msg.channel.SYSTEM_3, '')
@@ -69,6 +74,7 @@ xi.powerLevel.onCommand = function(player, text)
         if player:getLocalVar(againVar) <= GetSystemTime() then
             player:setLocalVar(againVar, GetSystemTime() + againAfter)
             player:setCharVar(wantedVar, 1, GetSystemTime() + keepFor)
+            player:setCharVar(raiseVar, 0)
         end
 
         tell(player, 'Your old healer is let go and a new one is coming. If they are all busy, you get the next free one. !pl off ends it.')
@@ -115,13 +121,76 @@ xi.powerLevel.learnCures = function(player)
 end
 
 -----------------------------------
+-- For an AI player whose party has nobody to raise a player
+-----------------------------------
+
+xi.powerLevel.onRaise = function(asker, playerId)
+    if not isAI(asker) or not playerId then
+        return
+    end
+
+    local player = GetPlayerByID(playerId)
+    if
+        not player or
+        isAI(player) or
+        not player:isDead() or
+        player:getZoneID() ~= asker:getZoneID() or
+        player:checkSoloPartyAlliance() == 0 or
+        player:getLeaderID() ~= asker:getLeaderID()
+    then
+        return
+    end
+
+    if not canBeReached(player) then
+        tell(asker, string.format('[PL] %u no', playerId))
+        return
+    end
+
+    -- Somebody with a healer of their own is raised by that one
+    if player:getCharVar(wantedVar) ~= 1 then
+        player:setCharVar(raiseVar, 1, GetSystemTime() + raiseFor)
+        player:setCharVar(wantedVar, 1, GetSystemTime() + raiseFor)
+    end
+
+    tell(asker, string.format('[PL] %u coming', playerId))
+end
+
+-----------------------------------
 -- For the healers
 -----------------------------------
 
-xi.powerLevel.onGo = function(healer, playerId, zoneId)
+local function isHealer(player)
+    return isAI(player) and player:getCharVar(healerVar) == 1
+end
+
+xi.powerLevel.onHome = function(healer, index)
+    local dest = index and xi.homepoint.getDestination(index)
+
     if
-        not isAI(healer) or
-        healer:getCharVar(healerVar) ~= 1 or
+        not dest or
+        not isHealer(healer) or
+        healer:isInEvent() or
+        healer:isDead()
+    then
+        return
+    end
+
+    healer:setPos(unpack(dest))
+end
+
+-- Tells a healer where the player lies
+xi.powerLevel.calledTo = function(healerId, message)
+    local healer = GetPlayerByID(healerId)
+
+    if healer and isHealer(healer) then
+        tell(healer, message)
+    end
+end
+
+-- With straight, it is put next to someone to raise. That is for places it can not run to.
+xi.powerLevel.onGo = function(healer, playerId, zoneId, straight)
+    if
+        not isHealer(healer) or
         healer:isInEvent() or
         healer:isDead() or
         not playerId or
@@ -132,9 +201,10 @@ xi.powerLevel.onGo = function(healer, playerId, zoneId)
     end
 
     if zoneId == healer:getZoneID() then
-        xi.powerLevel.whereIs(playerId, healer:getID(), zoneId)
+        xi.powerLevel.whereIs(playerId, healer:getID(), zoneId, straight)
     else
-        SendLuaFuncStringToZone(healer:getZoneID(), zoneId, string.format('xi.powerLevel.whereIs(%u, %u, %u)', playerId, healer:getID(), healer:getZoneID()))
+        SendLuaFuncStringToZone(healer:getZoneID(), zoneId, string.format('xi.powerLevel.whereIs(%u, %u, %u, %s)',
+            playerId, healer:getID(), healer:getZoneID(), tostring(straight == true)))
     end
 end
 
@@ -146,7 +216,7 @@ local ailments =
 }
 
 xi.powerLevel.onLook = function(healer, playerId)
-    if not isAI(healer) or healer:getCharVar(healerVar) ~= 1 or not playerId then
+    if not isHealer(healer) or not playerId then
         return
     end
 
@@ -180,14 +250,22 @@ xi.powerLevel.isZone = function(zoneId)
 end
 
 -- In the player's zone
-xi.powerLevel.whereIs = function(playerId, healerId, healerZoneId)
+xi.powerLevel.whereIs = function(playerId, healerId, healerZoneId, straight)
     local player = GetPlayerByID(playerId)
 
     if not player or isAI(player) or player:getCharVar(wantedVar) ~= 1 then
         return
     end
 
-    if isTooHigh(player) then -- changed jobs
+    local toRaise = player:getCharVar(raiseVar) == 1
+
+    if toRaise and not player:isDead() then -- raised, or back at the home point
+        player:setCharVar(raiseVar, 0)
+        player:setCharVar(wantedVar, 0)
+        return
+    end
+
+    if not toRaise and isTooHigh(player) then -- changed jobs
         player:setCharVar(wantedVar, 0)
         return
     end
@@ -197,6 +275,19 @@ xi.powerLevel.whereIs = function(playerId, healerId, healerZoneId)
     end
 
     local zoneId = player:getZoneID()
+
+    if toRaise and not straight then
+        local message = string.format('[PL] %u raise %u %.1f %.1f %.1f', playerId, zoneId, player:getXPos(), player:getYPos(), player:getZPos())
+
+        if zoneId == healerZoneId then
+            xi.powerLevel.calledTo(healerId, message)
+        else
+            SendLuaFuncStringToZone(zoneId, healerZoneId, string.format('xi.powerLevel.calledTo(%u, %q)', healerId, message))
+        end
+
+        return
+    end
+
     if zoneId == healerZoneId then
         xi.powerLevel.arrive(healerId, player:getXPos(), player:getYPos(), player:getZPos(), player:getRotPos(), zoneId)
     else
@@ -209,7 +300,7 @@ end
 xi.powerLevel.arrive = function(healerId, x, y, z, rot, zoneId)
     local healer = GetPlayerByID(healerId)
 
-    if not healer or healer:getCharVar(healerVar) ~= 1 then
+    if not healer or not isHealer(healer) then
         return
     end
 

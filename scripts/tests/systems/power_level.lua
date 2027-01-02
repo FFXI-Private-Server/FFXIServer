@@ -112,6 +112,79 @@ describe('!pl', function()
         assert(#told == 1 and told[1] == string.format('[PL] %u sleep', player:getID()), told[1] or 'nothing told')
     end)
 
+    describe('someone to raise', function()
+        ---@type CClientEntityPair
+        local friend
+        local told
+
+        before_each(function()
+            friend = xi.test.world:spawnPlayer({ zone = xi.zone.WEST_RONFAURE, job = xi.job.MNK, level = 20 })
+            friend:setCharVar('AIPlayer', 1)
+            player:setLevel(20)
+            told = {}
+            stub('CBaseEntity.printToPlayer', function(_, message)
+                table.insert(told, message)
+            end)
+        end)
+
+        local function teamUp()
+            player.actions:inviteToParty(friend)
+            friend.actions:acceptPartyInvite()
+            xi.test.world:tick(xi.tick.TIME)
+        end
+
+        local function raise(who)
+            command.onTrigger(who or friend, 'raise', player:getID())
+        end
+
+        it('is called for by an AI player of the party', function()
+            teamUp()
+            raise()
+            assert(not wanted(), 'called for someone who stands')
+
+            player:setHP(0)
+            xi.test.world:tick(xi.tick.TIME)
+            raise(healer)
+            assert(not wanted(), 'called from outside the party')
+
+            raise()
+            assert(wanted() and player:getCharVar('[PL]Raise') == 1, 'not called')
+            assert(told[#told] == string.format('[PL] %u coming', player:getID()), told[#told] or 'nothing told')
+        end)
+
+        it('tells the healer where, and ends when they stand again', function()
+            player:setCharVar('[PL]Wanted', 1)
+            player:setCharVar('[PL]Raise', 1)
+            player:setHP(0)
+            xi.test.world:tick(xi.tick.TIME)
+            go()
+            assert(healer:checkDistance(player) > 100, 'did not run')
+            assert(told[#told] and told[#told]:find(string.format('^%%[PL%%] %u raise %u %%-100%%.0 ', player:getID(), xi.zone.WEST_RONFAURE)), told[#told] or 'nothing told')
+
+            command.onTrigger(healer, 'near', player:getID(), player:getZoneID())
+            assert(healer:checkDistance(player) < 1, 'was not put there')
+
+            player:setHP(100)
+            stub('CBaseEntity.isDead', false)
+            go()
+            assert(not wanted() and player:getCharVar('[PL]Raise') == 0, 'goes on')
+        end)
+
+        it('lets only healers use home points', function()
+            local place
+            stub('CBaseEntity.setPos', function(_, ...)
+                place = { ... }
+            end)
+
+            command.onTrigger(player, 'home', 43)
+            command.onTrigger(friend, 'home', 43)
+            command.onTrigger(healer, 'home', 999)
+            assert(not place, 'went')
+            command.onTrigger(healer, 'home', 43)
+            assert(place and place[5] == xi.zone.SELBINA, 'did not go to Selbina')
+        end)
+    end)
+
     it('teaches AI players the cures of their level, and nobody else', function()
         local mage = xi.test.world:spawnPlayer({ zone = xi.zone.WEST_RONFAURE, job = xi.job.WHM, level = 20 })
         xi.powerLevel.learnCures(mage)
