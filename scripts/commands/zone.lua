@@ -1,6 +1,6 @@
 -----------------------------------
 -- func: zone
--- desc: Teleports a player to the given zone.
+-- desc: Teleports a player to the given zone. "!zone jail 5" goes to a cell of Mordion Gaol, 1 to 32.
 -----------------------------------
 ---@type TCommand
 local commandObj = {}
@@ -311,6 +311,21 @@ commandObj.onTrigger = function(player, bytes)
     end
 
     bytes = string.sub(bytes, 6)
+
+    local jail, cellId = string.match(string.lower(bytes), '^%s*(jail)%s*(%d*)%s*$')
+    if jail then
+        local cells = require('scripts/commands/jail').cells
+        local cell  = cells[tonumber(cellId) or 1]
+
+        if not cell then
+            error(player, string.format('There is no such cell. Use !zone jail 1 to %u.', #cells))
+            return
+        end
+
+        player:setPos(cell[1], cell[2], cell[3], 0, xi.zone.MORDION_GAOL)
+        return
+    end
+
     local atpos = getBytePos(bytes, 253)
 
     -- validate destination
