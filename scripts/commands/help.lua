@@ -21,6 +21,8 @@ local commands =
 {
     { heading = '-- Your character --' },
     { name = 'signet',      text = '!signet - gives you your nation\'s signet, anywhere. It lasts as long as one from a city guard.' },
+    { name = 'regen',       text = '!regen - a little HP back every 3 seconds for 30 minutes: 1, from level 25 2, from level 50 3.' },
+    { name = 'refresh',     text = '!refresh - from level 10: 1 MP back every 3 seconds for 30 minutes.' },
     { name = 'linkpearl',   text = '!linkpearl or !linkshell - a new FFXI-Online-Chat linkpearl, if you lost yours.' },
     { name = 'linkshell' }, -- in the line above
     { name = 'hardcore',    text = '!hardcore - what hardcore mode is doing for you, and how to turn it on. Once started, it stays on for good.' },
