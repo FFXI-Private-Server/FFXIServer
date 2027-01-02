@@ -58,6 +58,10 @@ public:
     template <typename Func>
     auto forEachInRange(const position_t& center, float radius, Func&& fn) const -> void;
 
+    // The same entities, copied into `out`. For callers whose work can file new entities while it runs,
+    // e.g. a mob that is aggroed and calls others: that grows the buckets forEachInRange walks over.
+    auto collectInRange(const position_t& center, float radius, std::vector<CBaseEntity*>& out) const -> void;
+
     [[nodiscard]] auto size() const -> std::size_t;
     [[nodiscard]] auto cellCount() const -> std::size_t;
     [[nodiscard]] auto cellKeyFor(const position_t& p) const -> CellKey;

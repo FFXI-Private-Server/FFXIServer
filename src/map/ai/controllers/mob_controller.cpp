@@ -914,7 +914,9 @@ void CMobController::TryLink()
         PMob->PParty->members.size() > 1 &&
         !PMob->getMobMod(xi::MobMod::OneWayLinking))
     {
-        for (auto* member : PMob->PParty->members)
+        // Snapshot first: a member that engages can spawn others, and they join this party.
+        const auto members = PMob->PParty->members;
+        for (auto* member : members)
         {
             // Mob link parties only contain mobs; objtype-gate then static_cast to avoid a
             // per-member dynamic_cast in this hot loop.

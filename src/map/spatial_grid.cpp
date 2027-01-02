@@ -120,6 +120,15 @@ auto SpatialGrid::remove(CBaseEntity* entity) -> void
     --size_;
 }
 
+auto SpatialGrid::collectInRange(const position_t& center, const float radius, std::vector<CBaseEntity*>& out) const -> void
+{
+    out.clear();
+    forEachInRange(center, radius, [&](CBaseEntity* entity)
+                   {
+                       out.push_back(entity);
+                   });
+}
+
 auto SpatialGrid::size() const -> std::size_t
 {
     return size_;
