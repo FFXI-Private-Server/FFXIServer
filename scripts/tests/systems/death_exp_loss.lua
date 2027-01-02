@@ -57,6 +57,20 @@ describe('EXP loss on death', function()
         assert(player:getCharVar('expLost') == 0, 'a death while charmed should not cost EXP')
     end)
 
+    -- Losses before the May 2011 version update: https://wiki.ffo.jp/html/15196.html
+    for level, loss in pairs({ [3] = 0, [4] = 125, [24] = 520, [25] = 424, [50] = 624, [67] = 2320, [68] = 2400, [75] = 2400 }) do
+        it(string.format('with the older tiers a death at level %u costs %u EXP', level, loss), function()
+            xi.test.world:setSetting('map.EXP_LOSS_LEVEL', 4)
+            xi.test.world:setSetting('map.USE_PRE_ABYSSEA_EXP_LOSS_TIERS', true)
+
+            player = xi.test.world:spawnPlayer({ zone = xi.zone.IFRITS_CAULDRON, level = level })
+            player:setCharVar('expLost', 0)
+            die()
+
+            assert(player:getCharVar('expLost') == loss, string.format('lost %u', player:getCharVar('expLost')))
+        end)
+    end
+
     it('a death with expLoss off is free', function()
         die({ expLoss = false })
 
