@@ -53,6 +53,7 @@ custom/cpp/ah_pagination.cpp
 custom/lua/server_events
 custom/data/levels_2007
 custom/data/yell_everywhere
+custom/data/wide_scan_gathering_points
 era/data/tvr/mob_droplist_removal
 era/data/rov/mob_droplist_removal
 era/data/soa/mob_droplist_removal

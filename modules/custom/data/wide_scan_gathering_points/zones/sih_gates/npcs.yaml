@@ -1,0 +1,27 @@
+# Custom for this server: gathering points show on wide scan.
+
+npcs:
+  17875285:
+    widescan: true
+  17875286:
+    widescan: true
+  17875287:
+    widescan: true
+  17875288:
+    widescan: true
+  17875289:
+    widescan: true
+  17875290:
+    widescan: true
+  17875291:
+    widescan: true
+  17875292:
+    widescan: true
+  17875293:
+    widescan: true
+  17875294:
+    widescan: true
+  17875295:
+    widescan: true
+  17875296:
+    widescan: true
