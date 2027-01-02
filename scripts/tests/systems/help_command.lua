@@ -24,11 +24,16 @@ describe('!help', function()
     end)
 
     it('shows them', function()
-        local lines  = {}
-        local player =
+        local lines   = {}
+        local gmLevel = 0
+        local player  =
         {
             printToPlayer = function(_, text)
                 table.insert(lines, text)
+            end,
+
+            getGMLevel = function()
+                return gmLevel
             end
         }
         help.onTrigger(player)
@@ -36,6 +41,11 @@ describe('!help', function()
         assert(#lines >= 7, 'too few lines')
         local all = table.concat(lines, '\n')
         assert(all:find('AI players %-%-.*!pl.*!ai bring.*!ai bind.*!ai unbind.*Server %-%-'), 'the AI commands are not together')
+        assert(not all:find('!zone'), 'a player sees the GM commands')
+
+        gmLevel = 5
+        help.onTrigger(player)
+        assert(table.concat(lines, '\n'):find('GMs %-%-.*!zone jail'), 'a GM does not see the GM commands')
         for _, line in ipairs(lines) do
             assert(#line <= 120, 'too long: ' .. line)
         end

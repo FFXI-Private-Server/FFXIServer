@@ -16,6 +16,10 @@ local function trustsOn()
     return xi.settings.main.ENABLE_TRUST_CASTING == 1 and xi.settings.main.ENABLE_TRUST_CUSTOM_ENGAGEMENT == 1
 end
 
+local function isGM(player)
+    return player:getGMLevel() > 0
+end
+
 -- One heading after another, so that the AI players have a place of their own
 local commands =
 {
@@ -37,12 +41,15 @@ local commands =
     { heading = '-- Server --' },
     { name = 'help',        text = '!help - shows this list.' },
     { name = 'build',       text = '!build - the version of the server.' },
+
+    { heading = '-- GMs --', shown = isGM },
+    { text = '!zone jail - takes you to Mordion Gaol. !zone jail 1 to !zone jail 32 - to that cell.', shown = isGM },
 }
 
 commandObj.onTrigger = function(player)
     for _, command in ipairs(commands) do
         local line = command.heading or command.text
-        if line and (not command.shown or command.shown()) then
+        if line and (not command.shown or command.shown(player)) then
             player:printToPlayer(line, xi.msg.channel.SYSTEM_3, '')
         end
     end
